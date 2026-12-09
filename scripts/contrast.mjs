@@ -44,6 +44,14 @@ for(const th of ['light','dark']){const t=T[th];
  add('toggle pressed face vs track (informational, not held)',t.raised,t.sunken,1);
  add('button danger text',t.dangerInk,t.danger);
  add('button default text',t.text,t.raised);
+ // Button faces are gradients (see ht-button). Check the label on the extreme stops: primary lifts 4% toward white plus 3% on hover and sinks 8% toward black; danger lifts 2% plus 1.5% and sinks 6%.
+ const W=[1,0,0],K=[0,0,0];
+ add('button primary text on lightest stop (hover top)',t.accentInk,mix(W,.07,t.accent));
+ add('button primary text on darkest stop (bottom)',t.accentInk,mix(K,.08,t.accent));
+ add('button danger text on lightest stop (hover top)',t.dangerInk,mix(W,.035,t.danger));
+ add('button danger text on darkest stop (bottom)',t.dangerInk,mix(K,.06,t.danger));
+ add('button default text on hover top (text nudge 4%)',t.text,mix(t.text,.04,t.raised));
+ add('button default text on hover bottom (6% + 4% toward text)',t.text,mix(t.text,.10,t.raised));
  add('button quiet text (on bg)',t.tmuted,t.bg);
  add('button quiet hover (text on bg)',t.text,t.bg);
  add('nav-item / tab text on bg',t.text,t.bg);

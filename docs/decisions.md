@@ -589,3 +589,17 @@ Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-g
 - **`ht-switch` knob** now uses `--ht-bg`, not `--ht-surface`. On the lighter dark surface the knob fell to 2.83:1 against the accent track.
 - **Unchanged:** accent family, status colours, inverse, glass and dot-screen formulas. Shapes (radii, wells, rims, gradients) are phase two, one component at a time.
 
+## 2026-12-09: Button takes the Mullion kit's face
+`ht-button` drops the Sentry keycap (plate, 2px lift, bouncy motion) for a soft gradient face. The 6px radius, the 24/28/32/36px sizes, the variants and every attribute, slot and part stay. Spec: `docs/specs/2026-12-09-button-shape.md`. Pill corners and the kit's 36/40/44 sizes were rejected: they break the radii rule and the pairing with `ht-input`.
+
+- **Face:** vertical gradient, `inset 0 1px 0` top highlight, a 1px outer edge (`0 0 0 1px`), and a long shadow with negative spread (`0 8px 12px -10px` default, `0 12px 20px -12px` primary and danger).
+- **Default:** `--ht-surface-raised` down to the same colour mixed 6% toward `--ht-text`. Edge is `--ht-text` at 10%.
+- **Primary and danger:** the fill lifted toward white at the top and sunk toward black at the bottom. Edge is the fill mixed 45% toward black.
+- **Hover:** the gradient moves a little (toward the text colour on default, toward white on the coloured faces). No movement.
+- **Pressed:** flat bottom colour, `inset 0 2px 4px` shadow, label 1px down.
+- **Focus:** 2px `--ht-surface` gap, then a 2px `--ht-focus` ring, on every variant. The dotted inner border is gone.
+- **Disabled:** opacity 0.4 (was 0.55).
+- **`flush`** (dialog footers) keeps its flat fill. Hover and press mix the fill 4% and 8% toward black instead of using `filter: brightness`.
+- **Contrast limits the gradient.** White label on the accent face keeps 4.5:1 only up to a 4% lift plus 3% hover and an 8% sink (spec said 6% and 8%). The danger fill has less room: 2% lift, 1.5% hover, 6% sink. `scripts/contrast.mjs` checks the lightest and darkest stop of every face.
+- Only measured values were taken from the kit, no code.
+

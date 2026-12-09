@@ -2,9 +2,9 @@ import { LitElement, css, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 /**
- * Keycap button, modelled on the buttons in Sentry's app (sentry.io/auth/login). The face
- * sits raised over a plate: it lifts 1px on hover and presses flush on click. Renders a
- * link when `href` is set.
+ * Button with a soft gradient face, a bright top edge, a thin outer edge and a long shadow,
+ * after the Mullion kit's buttons. Hover lightens the face, press sinks it. Renders a link
+ * when `href` is set.
  *
  * @tag ht-button
  * @summary Action control. Submits or resets its form like a native button, or navigates when `href` is set.
@@ -14,7 +14,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
  * @slot suffix - Icon or element after the label.
  *
  * @csspart base - The inner native `<button>` or `<a>`.
- * @csspart label - The wrapper around the label and affixes. It rides with the face.
+ * @csspart label - The wrapper around the label and affixes. It moves 1px down when the button is pressed.
  *
  * @cssprop [--ht-flush-radius=0] - Border radius used when `flush` is set. `ht-dialog` sets this for its footer.
  */
@@ -23,7 +23,7 @@ export class HtButton extends LitElement {
   static formAssociated = true;
 
   static properties = {
-    /** `primary` accent keycap, `default` neutral keycap, `danger` red keycap, `quiet` flat with a hover tint. */
+    /** `primary` accent face, `default` neutral face, `danger` red face, `quiet` flat with a hover tint. */
     variant: { reflect: true },
     /** Height: xs 24px, sm 28px, md 32px, lg 36px. */
     size: { reflect: true },
@@ -37,7 +37,7 @@ export class HtButton extends LitElement {
     target: {},
     /** Fills the width of its container. */
     block: { type: Boolean, reflect: true },
-    /** Fills its container's height with no lift. Set automatically by `ht-dialog` footers. */
+    /** Fills its container's height with a flat face. Set automatically by `ht-dialog` footers. */
     flush: { type: Boolean, reflect: true },
   };
 
@@ -73,38 +73,40 @@ export class HtButton extends LitElement {
       --_px: 0.75rem;
       --_fs: 0.875rem;
       --_icon: 16px;
-      --_rest: 2px;
+      /* Face layers, set per variant. The ring is empty until focus. */
+      --_top: var(--ht-surface-raised);
+      --_bottom: color-mix(in oklab, var(--ht-surface-raised), var(--ht-text) 6%);
+      --_hi: color-mix(in oklab, white 10%, transparent);
+      --_edge: color-mix(in oklab, var(--ht-text) 10%, transparent);
+      --_drop: 0 8px 12px -10px color-mix(in oklab, black 30%, transparent);
+      --_drop-press: 0 2px 4px -2px color-mix(in oklab, black 30%, transparent);
+      --_ring: 0 0 0 0 transparent;
     }
-    :host([size='xs']) { --_h: 1.5rem; --_px: 0.5rem; --_fs: 0.75rem; --_icon: 14px; --_rest: 1px; }
-    :host([size='sm']) { --_h: 1.75rem; --_px: 0.5rem; --_fs: 0.75rem; --_icon: 14px; --_rest: 1px; }
+    :host([size='xs']) { --_h: 1.5rem; --_px: 0.5rem; --_fs: 0.75rem; --_icon: 14px; }
+    :host([size='sm']) { --_h: 1.75rem; --_px: 0.5rem; --_fs: 0.75rem; --_icon: 14px; }
     :host([size='lg']) { --_h: 2.25rem; --_px: 1rem; }
     /* Icons are 4px larger than the text, so they do not read as smaller than the letters. */
     ::slotted(ht-icon:not([size])), ::slotted(svg) { flex: none; width: var(--_icon); height: var(--_icon); }
-    :host([disabled]) { opacity: 0.55; }
+    :host([disabled]) { opacity: 0.4; }
     :host([block]) { display: block; }
     :host([block]) .btn { display: flex; width: 100%; }
 
-    :host([variant='primary']) {
-      --_fg: var(--ht-accent-ink);
-      --_face: var(--ht-accent);
-      --_plate: color-mix(in oklch, var(--ht-accent) 62%, black);
-      --_dotted: var(--_fg);
-    }
+    /* Accent and danger faces: the fill is the same mid-tone in both themes, so it is lifted toward white and sunk toward black. */
+    :host([variant='primary']),
     :host([variant='danger']) {
-      --_fg: var(--ht-danger-ink);
-      --_face: var(--ht-danger);
-      --_plate: color-mix(in oklch, var(--ht-danger) 62%, black);
-      --_dotted: var(--_fg);
+      --_top: color-mix(in oklab, var(--_fill), white var(--_lift));
+      --_bottom: color-mix(in oklab, var(--_fill), black var(--_sink));
+      --_hi: color-mix(in oklab, white 22%, transparent);
+      --_edge: color-mix(in oklab, var(--_fill), black 45%);
+      --_drop: 0 12px 20px -12px color-mix(in oklab, black 45%, transparent);
     }
-    :host([variant='default']) {
-      --_fg: var(--ht-text);
-      --_face: var(--ht-surface-raised);
-      --_plate: var(--ht-border-strong);
-    }
+    /* The lift, sink and hover amounts are the most the label keeps 4.5:1 against (see scripts/contrast.mjs). The danger fill has less room, so it moves less. */
+    :host([variant='primary']) { --_fg: var(--ht-accent-ink); --_fill: var(--ht-accent); --_lift: 4%; --_sink: 8%; --_hover: 3%; }
+    :host([variant='danger']) { --_fg: var(--ht-danger-ink); --_fill: var(--ht-danger); --_lift: 2%; --_sink: 6%; --_hover: 1.5%; }
+    :host([variant='default']) { --_fg: var(--ht-text); --_fill: var(--ht-surface-raised); }
 
     .btn {
       all: unset;
-      --_lift: var(--_rest);
       box-sizing: border-box;
       position: relative;
       display: inline-flex;
@@ -119,71 +121,54 @@ export class HtButton extends LitElement {
       user-select: none;
       color: var(--_fg);
       border-radius: var(--ht-radius-md);
-    }
-    /* the plate */
-    .btn::before {
-      content: '';
-      position: absolute;
-      inset: 2px 0 0;
-      height: calc(100% - 2px);
-      transform: translateY(-2px);
-      background: var(--_plate);
-      box-shadow: 0 2px 0 0 var(--_plate);
-      border-radius: inherit;
-    }
-    /* the face */
-    .btn::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--_face);
-      border: 1px solid var(--_plate);
-      border-radius: inherit;
-      transform: translateY(calc(-1 * var(--_lift)));
-      transition: transform 120ms cubic-bezier(0.8, -0.4, 0.5, 1);
+      background: linear-gradient(var(--_top), var(--_bottom));
+      box-shadow: inset 0 1px 0 0 var(--_hi), 0 0 0 1px var(--_edge), var(--_drop), var(--_ring);
+      transition: background 120ms var(--ht-ease), box-shadow 120ms var(--ht-ease);
     }
     .label {
       position: relative;
-      z-index: 1;
       display: inherit;
       align-items: inherit;
       justify-content: inherit;
       gap: 0.5rem;
-      transform: translateY(calc(-1 * var(--_lift)));
-      transition: transform 120ms cubic-bezier(0.8, -0.4, 0.5, 1);
+      transition: transform 120ms var(--ht-ease);
     }
-    .btn:hover { --_lift: calc(var(--_rest) + 1px); }
-    .btn:active { --_lift: 0px; }
-    .btn:disabled { --_lift: 0px; cursor: not-allowed; }
-    .btn:focus-visible::after {
+    /* Hover lifts the face a little: toward white on the coloured faces, toward the text colour on the neutral one (darker in light mode, lighter in dark). */
+    .btn:hover:not(:disabled) {
+      background: linear-gradient(
+        color-mix(in oklab, var(--_top), var(--_nudge, white) var(--_hover, 4%)),
+        color-mix(in oklab, var(--_bottom), var(--_nudge, white) var(--_hover, 4%))
+      );
+    }
+    :host([variant='default']) .btn { --_nudge: var(--ht-text); }
+    /* Pressed: flat bottom colour, sunk in, label 1px down. */
+    .btn:active:not(:disabled) {
+      background: var(--_bottom);
       box-shadow:
-        0 var(--_lift) 0 0 var(--_plate),
-        0 var(--_lift) 0 2px var(--ht-focus),
-        0 0 0 2px var(--ht-focus);
+        inset 0 2px 4px 0 color-mix(in oklab, black 35%, transparent),
+        0 0 0 1px var(--_edge),
+        var(--_drop-press),
+        var(--_ring);
     }
-    :host([variant='primary']) .btn:focus-visible::after,
-    :host([variant='danger']) .btn:focus-visible::after {
-      box-shadow: none;
-      border: 2px dotted var(--_dotted);
-    }
+    .btn:active:not(:disabled) .label { transform: translateY(1px); }
+    .btn:disabled { cursor: not-allowed; }
+    /* Focus: a 2px gap in the surface colour, then a 2px ring. */
+    .btn:focus-visible { --_ring: 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
 
-    /* quiet: flat, tint on hover, no plate */
+    /* quiet: flat, tint on hover, no face */
     :host([variant='quiet']) .btn {
       --_fg: var(--ht-text-muted);
-      --_lift: 0px;
       font-weight: 400;
+      background: none;
+      box-shadow: var(--_ring);
     }
-    :host([variant='quiet']) .btn::before,
-    :host([variant='quiet']) .btn::after { display: none; }
-    :host([variant='quiet']) .label { transform: none; }
-    :host([variant='quiet']) .btn:hover { background: color-mix(in oklch, var(--ht-text) 6%, transparent); color: var(--ht-text); }
-    :host([variant='quiet']) .btn:active { background: color-mix(in oklch, var(--ht-text) 10%, transparent); }
-    :host([variant='quiet']) .btn:focus-visible { box-shadow: 0 0 0 2px var(--ht-focus); }
+    :host([variant='quiet']) .btn:hover:not(:disabled) { background: color-mix(in oklch, var(--ht-text) 6%, transparent); color: var(--ht-text); }
+    :host([variant='quiet']) .btn:active:not(:disabled) { background: color-mix(in oklch, var(--ht-text) 10%, transparent); box-shadow: var(--_ring); }
+    :host([variant='quiet']) .btn:active:not(:disabled) .label { transform: none; }
 
     /* flush: dialog footers. Flat fill, radius from the footer. */
     :host([flush]) { display: flex; min-width: 0; }
     :host([flush]) .btn {
-      --_lift: 0px;
       flex: 1;
       min-width: 0;
       height: auto;
@@ -195,24 +180,24 @@ export class HtButton extends LitElement {
       overflow-wrap: break-word;
       font-weight: 700;
       border-radius: var(--ht-flush-radius, 0);
+      background: var(--_fill);
+      box-shadow: none;
     }
-    :host([flush]) .btn::before { display: none; }
-    :host([flush]) .btn::after { border: 0; transition: filter 120ms; }
-    :host([flush]) .btn:hover::after { filter: brightness(0.96); }
-    :host([flush]) .btn:active::after { filter: brightness(0.92); }
-    :host([flush]) .btn:focus-visible::after { box-shadow: inset 0 0 0 2px var(--ht-focus); border: 0; }
+    :host([flush]) .btn:hover:not(:disabled) { background: color-mix(in oklab, var(--_fill), black 4%); }
+    :host([flush]) .btn:active:not(:disabled) { background: color-mix(in oklab, var(--_fill), black 8%); box-shadow: none; }
+    :host([flush]) .btn:active:not(:disabled) .label { transform: none; }
+    :host([flush]) .btn:focus-visible { box-shadow: inset 0 0 0 2px var(--ht-focus); }
     /* Secondary footer keys: a plain face outlined on the top and sides, open at the bottom edge. */
-    :host([flush][variant='quiet']) .btn::after,
-    :host([flush][variant='default']) .btn::after {
-      display: block;
-      background: var(--ht-surface);
+    :host([flush][variant='quiet']) .btn,
+    :host([flush][variant='default']) .btn {
+      --_fill: var(--ht-surface);
       border: 1px solid var(--ht-border-strong);
       border-bottom-width: 0;
     }
     :host([flush][variant='quiet']) { --_fg: var(--ht-text); }
     /* A key on the dialog's left or right edge drops the outline on that side. */
-    :host([flush][data-edge-left]) .btn::after { border-left-width: 0; }
-    :host([flush][data-edge-right]) .btn::after { border-right-width: 0; }
+    :host([flush][data-edge-left]) .btn { border-left-width: 0; }
+    :host([flush][data-edge-right]) .btn { border-right-width: 0; }
   `;
 
   #onClick = () => {
