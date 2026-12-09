@@ -82,16 +82,16 @@ export class HtSwitch extends LitElement {
       font: 400 0.875rem/1.25rem var(--ht-font-ui);
       color: var(--ht-text);
     }
-    :host([disabled]) label { cursor: not-allowed; opacity: 0.6; }
+    :host([disabled]) label { cursor: not-allowed; opacity: 0.4; }
     .track {
       position: relative;
       flex: none;
       width: 40px;
       height: 24px;
       border-radius: 5px;
-      background: color-mix(in oklch, var(--ht-text) 6%, transparent);
-      /* A rail: a deep inner shadow along the top, and a light lip under the bottom edge. No border. */
-      box-shadow: inset 0 2px 4px color-mix(in oklab, var(--ht-text) 24%, transparent), 0 1px 0 color-mix(in oklab, var(--ht-surface), white 60%);
+      /* A rail: the same well as a text input (sunken fill, --ht-shadow-well). No border. */
+      background: var(--ht-surface-sunken);
+      box-shadow: var(--ht-shadow-well);
       transition: background-color 120ms cubic-bezier(0.72, 0, 0.16, 1), box-shadow 120ms cubic-bezier(0.72, 0, 0.16, 1);
     }
     :host([checked]) .track {

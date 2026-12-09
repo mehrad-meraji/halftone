@@ -635,3 +635,12 @@ Menu, popover, select, combobox, command, dialog, alert dialog, sheet, toast and
 - **Toast:** plain tones take the panel face and `--ht-shadow-float`. Rich tones keep their flat tint.
 - **Scrim fix:** the backdrops in dialog, alert dialog, command, sheet, sidebar and lightbox still used the old violet hue 295. They now use 270, like the neutrals.
 
+## 2026-12-09: Checkbox, radio and switch share the field well (Mullion kit)
+The kit's selection controls are flat (a raised box, a solid accent box, a pill switch). Halftone's are a recessed socket with a raised glossy key, which already matches the well-and-raised-face language of fields, buttons and trays, so that look stays. Only the shared mechanics were taken. Spec: `docs/specs/2026-12-09-selection-shape.md`.
+
+- **Socket:** `--ht-surface-sunken` and `--ht-shadow-well` on the checkbox box, the radio circle and the off switch rail. They were a 3% tint, a gradient and a 6% tint with their own inset shadows. The local `--_well` shadow is gone. The 1px `--ht-border-input` outline stays (3:1).
+- **Hover, off:** the outline moves 30% toward `--ht-text`, as on the fields (was `--ht-text-muted`).
+- **Disabled:** opacity 0.4 on all three (was 0.6).
+- **Unchanged:** the glossy key, squircle corners, checked outline tint, focus gap-and-ring, sizes, motion, group layouts and the API. The switch knob keeps `--ht-bg` so it holds 3:1 against the accent track in both themes; a raised-face knob would fail that in dark mode.
+- **Known gap, not fixed here:** the off switch rail has no outline, so against WCAG 1.4.11 it relies on the knob's border and icon. A row in `scripts/contrast.mjs` records it as informational.
+

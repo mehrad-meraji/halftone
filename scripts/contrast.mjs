@@ -103,6 +103,15 @@ for(const th of ['light','dark']){const t=T[th];
  add('switch on track vs page bg (non-text)',t.accent,t.bg,3);
  add('switch knob vs on track (non-text)',t.bg,t.accent,3);
  add('switch tick on knob (non-text)',t.accentText,t.bg,3);
+// Checkbox, radio and switch share the field well: sunken socket, --ht-border-input outline.
+ add('checkbox/radio outline vs sunken socket (non-text)',t.borderInput,t.sunken,3);
+ add('checkbox/radio outline vs page bg (non-text)',t.borderInput,t.bg,3);
+ add('checkbox/radio outline vs surface (non-text)',t.borderInput,t.surface,3);
+ add('checkbox/radio outline hovered vs sunken socket (non-text)',mix(t.text,.30,t.borderInput),t.sunken,3);
+ add('checkbox/radio outline hovered vs page bg (non-text)',mix(t.text,.30,t.borderInput),t.bg,3);
+ add('checked key vs sunken socket (non-text)',t.accent,t.sunken,3);
+ add('check mark (white) on key, darkest stop (accent 26% toward black)',W,mix(K,.26,t.accent),3);
+ add('switch off rail vs page bg (informational, no outline today)',t.sunken,t.bg,1);
  add('focus ring vs surface (non-text)',(th==='light'?[0.5,0.108,273]:[0.75,0.113,273]),t.surface,3);
  add('field border vs surface (non-text)',t.borderInput,t.surface,3);
 }
