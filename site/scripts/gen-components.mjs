@@ -13,10 +13,8 @@ const statsFile = join(site, 'src/generated/stats.json');
 
 /** Shown as a sidebar badge. Edit when a component is new or has changed. */
 const STATUS = {
-  input: { text: 'Updated', variant: 'note' },
-  textarea: { text: 'Updated', variant: 'note' },
-  select: { text: 'Updated', variant: 'note' },
-  combobox: { text: 'Updated', variant: 'note' },
+  'toggle-group': { text: 'Updated', variant: 'note' },
+  tabs: { text: 'Updated', variant: 'note' },
 };
 
 const manifest = JSON.parse(readFileSync(join(repo, 'custom-elements.json'), 'utf8'));

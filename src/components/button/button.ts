@@ -75,7 +75,7 @@ export class HtButton extends LitElement {
       --_icon: 16px;
       /* Face layers, set per variant. The ring is empty until focus. */
       --_top: var(--ht-surface-raised);
-      --_bottom: color-mix(in oklab, var(--ht-surface-raised), var(--ht-text) 6%);
+      --_bottom: color-mix(in oklab, var(--ht-surface-raised), black 6%);
       --_hi: color-mix(in oklab, white 10%, transparent);
       --_edge: color-mix(in oklab, var(--ht-text) 10%, transparent);
       --_drop: 0 8px 12px -10px color-mix(in oklab, black 30%, transparent);

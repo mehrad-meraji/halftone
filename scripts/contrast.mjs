@@ -42,6 +42,14 @@ for(const th of ['light','dark']){const t=T[th];
  add('toggle pressed count (accent-text) on face',t.accentText,t.raised);
  add('toggle pressed label (text) on face',t.text,t.raised);
  add('toggle pressed face vs track (informational, not held)',t.raised,t.sunken,1);
+ // The pressed item and the selected tab are a gradient face (raised, sinking 6% toward black). Check the darker bottom stop too.
+ const faceBottom=mix([0,0,0],.06,t.raised);
+ add('toggle pressed count (accent-text) on face bottom',t.accentText,faceBottom);
+ add('toggle pressed label (text) on face bottom',t.text,faceBottom);
+ add('tab label (text-muted) on tray (sunken)',t.tmuted,t.sunken);
+ add('tab label hover (text) on hover fill over tray',t.text,hover);
+ add('tab selected label (text) on face',t.text,t.raised);
+ add('tab selected label (text) on face bottom',t.text,faceBottom);
  add('button danger text',t.dangerInk,t.danger);
  add('button default text',t.text,t.raised);
  // Button faces are gradients (see ht-button). Check the label on the extreme stops: primary lifts 4% toward white plus 3% on hover and sinks 8% toward black; danger lifts 2% plus 1.5% and sinks 6%.
@@ -51,7 +59,7 @@ for(const th of ['light','dark']){const t=T[th];
  add('button danger text on lightest stop (hover top)',t.dangerInk,mix(W,.035,t.danger));
  add('button danger text on darkest stop (bottom)',t.dangerInk,mix(K,.06,t.danger));
  add('button default text on hover top (text nudge 4%)',t.text,mix(t.text,.04,t.raised));
- add('button default text on hover bottom (6% + 4% toward text)',t.text,mix(t.text,.10,t.raised));
+ add('button default text on hover bottom (6% toward black, then 4% toward text)',t.text,mix(t.text,.04,mix(K,.06,t.raised)));
  add('button quiet text (on bg)',t.tmuted,t.bg);
  add('button quiet hover (text on bg)',t.text,t.bg);
  add('nav-item / tab text on bg',t.text,t.bg);

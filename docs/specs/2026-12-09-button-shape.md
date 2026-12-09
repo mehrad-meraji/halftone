@@ -41,7 +41,7 @@ All numbers are from the kit's measured button, translated to Halftone tokens.
 
 | Part | Rule |
 |---|---|
-| Face, `default` | Vertical gradient from `--ht-surface-raised` to the same mixed 6% toward `--ht-text`. Light mode reads white to pale grey. Dark mode reads lifted grey to a slightly deeper grey. |
+| Face, `default` | Vertical gradient from `--ht-surface-raised` to the same mixed 6% toward black. Light mode reads white to pale grey. Dark mode reads lifted grey to a slightly deeper grey. |
 | Face, `primary` | `--ht-accent` mixed 6% toward white at the top, 8% toward black at the bottom. |
 | Face, `danger` | Same recipe on `--ht-danger`. |
 | Inner highlight | `inset 0 1px 0` white at 22% on primary and danger, white at 60% on default (light) and 8% (dark). |

@@ -77,7 +77,7 @@ export class HtToggleGroup extends LitElement {
   }
 
   static styles = css`
-    /* Sentry's segmented control: a sunken track with a 1px rim; the pressed item is a raised face. */
+    /* Segmented control after the Mullion kit: a pressed-in tray (sunken fill, --ht-shadow-well, a 1px rim); the pressed item is a small raised face. */
     :host {
       box-sizing: border-box;
       display: inline-flex;
@@ -86,7 +86,7 @@ export class HtToggleGroup extends LitElement {
       vertical-align: middle;
       background: var(--ht-surface-sunken);
       border-radius: var(--ht-radius-md);
-      box-shadow: inset 0 0 0 1px var(--ht-border);
+      box-shadow: var(--ht-shadow-well), inset 0 0 0 1px var(--ht-border);
       --_h: 1.75rem;
       --_px: 0.625rem;
       --_fs: 0.875rem;
@@ -250,7 +250,7 @@ export class HtToggleItem extends LitElement {
       -webkit-tap-highlight-color: transparent;
     }
     :host([disabled]) .item,
-    :host([aria-disabled='true']) .item { opacity: 0.55; cursor: not-allowed; background: transparent; }
+    :host([aria-disabled='true']) .item { opacity: 0.4; cursor: not-allowed; background: transparent; }
     .item {
       box-sizing: border-box;
       display: flex;
@@ -282,11 +282,14 @@ export class HtToggleItem extends LitElement {
     }
     /* text-subtle drops under 4.5:1 on the hover fill in light mode. */
     :host(:hover:not([aria-disabled='true']):not([pressed])) .count { color: var(--ht-text-muted); }
-    /* A light face with a soft rim and shadow. The state also shows in the label (muted to full text) and the count (to accent). */
+    /* A small version of the button's face: gradient, top highlight, hairline edge, soft shadow. The state also shows in the label (muted to full text) and the count (to accent). */
     :host([pressed]) .item {
       color: var(--ht-text);
-      background: var(--ht-surface-raised);
-      box-shadow: 0 0 0 1px var(--ht-border), var(--ht-shadow-sm);
+      background: linear-gradient(var(--ht-surface-raised), color-mix(in oklab, var(--ht-surface-raised), black 6%));
+      box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent),
+        0 0 0 1px color-mix(in oklab, var(--ht-text) 10%, transparent),
+        0 6px 8px -6px color-mix(in oklab, black 30%, transparent);
     }
     :host([pressed]) .count { color: var(--ht-accent-text); }
     :host(:focus-visible) { z-index: 1; }

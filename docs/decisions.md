@@ -593,7 +593,7 @@ Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-g
 `ht-button` drops the Sentry keycap (plate, 2px lift, bouncy motion) for a soft gradient face. The 6px radius, the 24/28/32/36px sizes, the variants and every attribute, slot and part stay. Spec: `docs/specs/2026-12-09-button-shape.md`. Pill corners and the kit's 36/40/44 sizes were rejected: they break the radii rule and the pairing with `ht-input`.
 
 - **Face:** vertical gradient, `inset 0 1px 0` top highlight, a 1px outer edge (`0 0 0 1px`), and a long shadow with negative spread (`0 8px 12px -10px` default, `0 12px 20px -12px` primary and danger).
-- **Default:** `--ht-surface-raised` down to the same colour mixed 6% toward `--ht-text`. Edge is `--ht-text` at 10%.
+- **Default:** `--ht-surface-raised` down to the same colour mixed 6% toward black (so the bottom is darker in both themes). Edge is `--ht-text` at 10%.
 - **Primary and danger:** the fill lifted toward white at the top and sunk toward black at the bottom. Edge is the fill mixed 45% toward black.
 - **Hover:** the gradient moves a little (toward the text colour on default, toward white on the coloured faces). No movement.
 - **Pressed:** flat bottom colour, `inset 0 2px 4px` shadow, label 1px down.
@@ -614,4 +614,14 @@ Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-g
 - **`bare`** stays flat, with the new focus ring.
 - **Combobox chips** are now raised faces (`--ht-surface-raised`, small drop shadow) because a sunken chip would vanish in a sunken field.
 - Only measured values were taken from the kit, no code.
+
+## 2026-12-09: Toggle group and tabs become trays (Mullion kit)
+`ht-toggle-group` and `ht-tabs` take the kit's segmented control. Layout, markup, API, radii, sizes and the 2px focus outline are unchanged. The kit's underline tabs were not adopted: that is a different layout, so it is better as a later `variant="underline"`. Spec: `docs/specs/2026-12-09-tray-shape.md`.
+
+- **Tray:** `--ht-surface-sunken` with `--ht-shadow-well` and the hairline ring (`inset 0 0 0 1px var(--ht-border)`). Tabs used to be a 5% tint.
+- **Selected face** (pressed item, selected tab): a vertical gradient from `--ht-surface-raised` to the same colour mixed 6% toward black, a top highlight, a hairline edge (`--ht-text` at 10%) and a small shadow (`0 6px 8px -6px`). Both components use the same recipe.
+- **Unselected tab label** is `--ht-text-muted` (was `--ht-text`), and `--ht-text` on hover and when selected, as the toggle group already did. The weight stays 400 for tabs: changing it on select would make the bar jump.
+- **Disabled:** opacity 0.4 (was 0.5 and 0.55).
+- **Fix to the button face:** the default button's bottom stop was mixed toward `--ht-text`, which made the gradient run backwards in dark mode (lighter at the bottom). It now mixes toward black, so the bottom is darker in both themes. The same rule is used here.
+- `ht-toggle` (one pressed button) is unchanged; its pressed state is an accent tint.
 
