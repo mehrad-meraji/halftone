@@ -185,7 +185,7 @@ function add(flags, reg, cwd) {
   for (const n of names) out(`  import './${dir}/${n}${ext}';`);
   out('Paths are relative to the project root; adjust them to where your entry file lives.');
   for (const n of blockNames) out(`Block ${n}: paste ${join(dir, 'blocks', `${n}.html`)} into a page or template. Read ${n}.md before you change it.`);
-  out('Fonts are not included: load Chakra Petch, Geist and IBM Plex Mono yourself, or the system fonts are used.');
+  out('Fonts are not included: load Ostrich Sans, Chakra Petch, Synonym and IBM Plex Mono yourself, or the system fonts are used.');
 }
 
 function list(reg) {

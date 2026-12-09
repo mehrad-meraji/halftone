@@ -21,7 +21,7 @@ npm i @_mehrad/halftone lit
 
 Components: 82 elements, from `ht-button` and `ht-input` to `ht-menu`, `ht-table`, `ht-timeline` and `ht-dropzone`. Run `npx @_mehrad/halftone list` for the full set. `tokens.css` is required.
 
-Fonts are not bundled. Load Chakra Petch (display), Geist (UI) and IBM Plex Mono (mono) yourself, or system fallbacks are used. The Storybook docs load them from Google Fonts (`.storybook/preview-head.html`).
+Fonts are not bundled. Load Ostrich Sans (titles), Chakra Petch (display), Synonym (UI) and IBM Plex Mono (mono) yourself, or system fallbacks are used. The Storybook docs load them from Google Fonts (`.storybook/preview-head.html`).
 
 Theme by overriding `--ht-*` CSS variables (dark mode follows the OS, or set `data-theme`). Restyle internals through `::part()`. The full guide is in Storybook under Guide / Getting Started.
 

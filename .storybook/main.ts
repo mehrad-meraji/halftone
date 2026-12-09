@@ -8,6 +8,7 @@ const config: StorybookConfig = {
   staticDirs: [
     { from: '../custom-elements.json', to: '/custom-elements.json' },
     { from: '../site/public/favicon.png', to: '/favicon.png' },
+    { from: '../site/public/fonts', to: '/fonts' },
   ],
   // Pre-bundle everything the components import. Otherwise Vite discovers these one by one
   // while you work, re-optimises mid-session, and open tabs fail with

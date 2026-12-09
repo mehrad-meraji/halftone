@@ -47,9 +47,13 @@ h4,
   font-family: var(--ht-font-display);
   letter-spacing: 0.005em;
 }
+/* Page titles use Ostrich Sans (--ht-font-title), in capitals, like the blocks. Everything else stays on the display face. */
 h1 {
-  font-weight: 600;
-  line-height: 1.04;
+  font-family: var(--ht-font-title);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 h2,
 h3 {
@@ -155,6 +159,8 @@ ht-sidebar:not(:defined) {
 }
 h1#_top {
   margin: 0;
+  /* Ostrich Sans is narrow, so it needs a large size to read well. */
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
 }
 .lede {
   max-width: 42rem;

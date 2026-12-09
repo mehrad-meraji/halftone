@@ -21,6 +21,13 @@ Sonner, by Emil Kowalski
   swipe thresholds and sizes follow Sonner's styles.css and index.tsx. Rewritten as a Lit
   component; no Sonner code is copied verbatim.
 
+Ostrich Sans, by Tyler Finck (The League of Moveable Type)
+  https://www.theleagueofmoveabletype.com/ostrich-sans
+  Licence: SIL Open Font License 1.1 (text in site/public/fonts/OFL.txt)
+  Copyright (c) 2011, Tyler Finck, with Reserved Font Name "Ostrich Sans".
+  Used in: the docs site and Storybook (Heavy and Bold, unmodified web files) for
+  --ht-font-title. The package does not bundle the font.
+
 shadcn/ui
   https://ui.shadcn.com
   Licence: MIT

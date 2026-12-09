@@ -46,13 +46,20 @@ export default defineConfig({
         Search: './src/components/Search.astro',
       },
       head: [
+        {
+          // Ostrich Sans for --ht-font-title (page titles and big numbers inside the block previews).
+          tag: 'style',
+          content: `@font-face{font-family:'Ostrich Sans';src:url('${base.replace(/\/?$/, '/')}fonts/OstrichSans-Bold.woff2') format('woff2');font-weight:600;font-display:swap}@font-face{font-family:'Ostrich Sans';src:url('${base.replace(/\/?$/, '/')}fonts/OstrichSans-Heavy.woff2') format('woff2');font-weight:700;font-display:swap}`,
+        },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' } },
+        // Synonym comes from Fontshare's CDN: its licence does not allow hosting the files.
+        { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://api.fontshare.com/v2/css?f[]=synonym@400,500,600,700&display=swap' } },
         {
           tag: 'link',
           attrs: {
             rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap',
+            href: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap',
           },
         },
       ],

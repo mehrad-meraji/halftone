@@ -671,3 +671,22 @@ The kit has settings sub-pages for notifications and billing. Halftone's `settin
 - **Phone width:** the matrix keeps three narrow channel columns and lets the event text wrap. The invoices table drops its Date column, the same way `list-01` drops its wide columns.
 - **Not in the blocks:** the settings sub-navigation (General, Notifications, Members, Billing). The notes say to put the pages in `app-shell-01`.
 
+## 2026-12-10: Ostrich Sans for page titles and big numbers
+Trialled in Storybook against Badeen Display, Sniglet Extra Bold, Junicode and Bagnard. Badeen and Sniglet were hard to read or too playful; Junicode and Bagnard read well but moved the kit from technical to editorial. Ostrich Sans Heavy fits the dry, technical tone and the files are small (about 13 KB each).
+
+- **New token `--ht-font-title`:** `'Ostrich Sans', var(--ht-font-display)`. Heavy is weight 700 and is used for the `h1` of a block. Bold is weight 600 and is used for big numbers (`.dash-value`, `.st-value`, `.inv-total`, `.bill-amount`). One family with two weights, so the weights also map onto the Chakra Petch fallback.
+- **Numbers use Bold, not Heavy.** Medium was tried and is too thin: the comma and the point nearly vanish at 40px.
+- **All 22 blocks with a page title are covered,** including `reset-password-01`, `new-password-01` and `not-found-01` (merged from #51 after this change was written).
+- **Titles are 40px (48px on `search-home-01`) in capitals with 0.02em letter spacing.** The font is narrow, so the old 24px was too small. `search-home-01` keeps a 40px title at phone width (was 28px). `inbox-01` and `search-results-01` keep Chakra Petch: their `h1` is a compact pane heading at 20px, too small for this font.
+- **Only short text.** Card titles, dialog titles, headings inside sections and body text stay on Chakra Petch.
+- **Not bundled.** As with the other faces, the package does not ship the font. The docs site and Storybook host the two web files with the licence (`site/public/fonts/`), and the Typography page shows how to load them. The licence is the SIL Open Font License 1.1; the files are used unmodified.
+
+## 2026-12-10: Synonym for the UI font
+Trialled Synonym and Ranade (both Fontshare) against Geist, for body text and for big numbers. Ranade is wider and softer: text wraps sooner and layouts shift. Synonym is a neutral sans with almost the same width as Geist, so nothing moves.
+
+- **`--ht-font-ui` is now Synonym** (was Geist), weights 400 to 700 as before, with the same system fallbacks.
+- **Big numbers stay on Ostrich Sans Bold.** Synonym numbers were easier to scan, but they lost the link to the Ostrich titles.
+- **Loaded from Fontshare's CDN, not hosted.** The ITF Free Font License allows free commercial use but not redistribution of the files, so unlike Ostrich Sans the docs site does not host Synonym. Storybook, the docs site and the block preview pages link `api.fontshare.com`; the Typography page and the install guide show the same link. The package still does not bundle any font.
+- **Not changed:** Chakra Petch for headings, IBM Plex Mono for code and eyebrows.
+- **The docs site follows the same fonts.** Synonym is the site's body font through `--ht-font-ui`, and each page's `h1` uses Ostrich Sans in capitals (`site/src/styles/theme.css`, up to 56px). Other headings stay on Chakra Petch.
+
