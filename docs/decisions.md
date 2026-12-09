@@ -698,5 +698,7 @@ A critique of the docs site (27/40) found three gaps in what developers use most
 - **Components index has two columns.** The tags sit under the name, so a phone keeps both whole. Table cells break only at spaces now; code in a cell may still break anywhere.
 - **The sidebar opens on your own section.** Groups without the current page start closed, and the current link scrolls to the middle.
 - **Origin notes left the public text.** The JSDoc of button, input, dialog and switch no longer names the kit or other products, so the generated pages do not either. The origin stays here and in the specs.
+- **At most five example choices per page.** The first four stories are buttons; the rest sit in one "N more" list. `FEATURED` in the generator picks the four when the file order does not (Button: All Variants, Sizes, With Icons, As Link).
+- **Table cells still break anywhere, except plain words in the first column.** Breaking only at spaces everywhere made the four-column API tables scroll sideways on a phone (axe `scrollable-region-focusable`).
 - **Not done:** a filter on the components index, and a docs stage sized to each component.
 

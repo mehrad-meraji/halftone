@@ -18,6 +18,14 @@ const STATUS = {
   'emoji-picker': { text: 'Updated', variant: 'note' },
 };
 
+/**
+ * The first four stories become the example buttons on a page; the rest go in a "more" list. List a folder here
+ * when its file order does not put the most useful four first.
+ */
+const FEATURED = {
+  button: ['All Variants', 'Sizes', 'With Icons', 'As Link'],
+};
+
 const manifest = JSON.parse(readFileSync(join(repo, 'custom-elements.json'), 'utf8'));
 
 /** Escape text for MDX, leaving `code spans` alone. */
@@ -57,7 +65,9 @@ function storiesFor(folder) {
     const label = m[1].replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
     return { id: `${sanitize(title)}--${sanitize(label)}`, label };
   });
-  return { title: title.split('/').pop(), stories };
+  const pick = FEATURED[folder] ?? [];
+  const rank = (s) => (pick.includes(s.label) ? pick.indexOf(s.label) : pick.length);
+  return { title: title.split('/').pop(), stories: stories.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i).map(({ s }) => s) };
 }
 
 /**
@@ -155,7 +165,7 @@ for (const [folder, decls] of [...folders.entries()].sort(([a], [b]) => a.locale
   } else {
     const intro = esc((main.description ?? '').trim());
     const frame = stories.length
-      ? `## Examples\n\nThe real Storybook stories, running live.\n\n<StoryFrame stories={${JSON.stringify(stories.slice(0, 10))}} />\n\n`
+      ? `## Examples\n\nThe real Storybook stories, running live.\n\n<StoryFrame stories={${JSON.stringify(stories)}} />\n\n`
       : '';
     body = `${front}\nimport StoryFrame from '../../../components/StoryFrame.astro';\n\n${intro}\n\n${frame}${usageFor(folder)}${api}`;
     writeFileSync(join(outDir, `${folder}.mdx`), body);
