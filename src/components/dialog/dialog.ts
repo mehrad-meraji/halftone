@@ -5,7 +5,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
  * Modal dialog on the native `<dialog>` element: focus trap, Escape to close and
  * top-layer stacking come from the browser.
  *
- * Footer buttons flush to the bottom edge with mixed corner radii (Taskscape's signature).
+ * Footer buttons flush to the bottom edge with mixed corner radii.
  * Put the primary action first; `ht-button`s in the footer get `flush` set automatically.
  *
  * @tag ht-dialog

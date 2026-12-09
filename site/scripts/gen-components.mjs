@@ -60,6 +60,41 @@ function storiesFor(folder) {
   return { title: title.split('/').pop(), stories };
 }
 
+/**
+ * The markup for a Usage section. A hand-written site/snippets/<folder>.html wins. Otherwise the first story
+ * markup with no `${}` in it (so it runs as written), without its inline styles, which are story staging.
+ * Empty when neither exists.
+ */
+function snippetFor(folder) {
+  const own = join(site, 'snippets', `${folder}.html`);
+  if (existsSync(own)) return readFileSync(own, 'utf8').trim();
+  const file = join(repo, 'src/components', folder, `${folder}.stories.ts`);
+  if (!existsSync(file)) return '';
+  const src = readFileSync(file, 'utf8');
+  const found = [...src.matchAll(/html`([^`]*)`/g)]
+    .map((m) => m[1])
+    .filter((b) => !b.includes('${') && b.includes(`<ht-${folder}`) && b.length < 600 && !/https?:/.test(b))
+    .map((b) => b.replace(/ style="[^"]*"/g, ''));
+  const body = found.find((b) => !/<div/.test(b)) ?? found[0];
+  if (!body) return '';
+  const lines = body.replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+  const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
+  return lines.map((l) => l.slice(indent)).join('\n');
+}
+
+/** The Usage section: the markup (when a story gives one), the import line, and the copy command. */
+function usageFor(folder) {
+  const markup = snippetFor(folder);
+  return [
+    '## Usage\n',
+    markup ? '```html\n' + markup + '\n```\n' : '',
+    '```js\nimport \'@_mehrad/halftone/components/' + folder + '/' + folder + '.js\';\n```\n',
+    `Or copy the source into your project: \`npx @_mehrad/halftone add ${folder}\`\n\n`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 function table(head, rows) {
   if (!rows.length) return '';
   return `| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n`;
@@ -122,16 +157,17 @@ for (const [folder, decls] of [...folders.entries()].sort(([a], [b]) => a.locale
     const frame = stories.length
       ? `## Examples\n\nThe real Storybook stories, running live.\n\n<StoryFrame stories={${JSON.stringify(stories.slice(0, 10))}} />\n\n`
       : '';
-    body = `${front}\nimport StoryFrame from '../../../components/StoryFrame.astro';\n\n${intro}\n\n${frame}${api}`;
+    body = `${front}\nimport StoryFrame from '../../../components/StoryFrame.astro';\n\n${intro}\n\n${frame}${usageFor(folder)}${api}`;
     writeFileSync(join(outDir, `${folder}.mdx`), body);
   }
   index.push({ folder, title, summary, tags: decls.map((d) => d.tagName), badge: badge?.text });
 }
 
-const rows = index.map((c) => `| [${c.title}](./${c.folder}/) | ${c.tags.map((t) => '`' + t + '`').join(' ')} | ${cell(c.summary)} |`);
+// Two columns, not three: the tags sit under the name, so a phone keeps both whole instead of squeezing a tag column.
+const rows = index.map((c) => `| [${c.title}](./${c.folder}/)<br />${c.tags.map((t) => '`' + t + '`').join(' ')} | ${cell(c.summary)} |`);
 writeFileSync(
   join(outDir, 'index.mdx'),
-  `---\ntitle: Components\ndescription: Every Halftone element, with live examples and its API.\nsidebar:\n  order: 0\n  label: Overview\n---\n\n${index.length} components, ${index.reduce((n, c) => n + c.tags.length, 0)} elements. Each page has live examples from Storybook and the full API, generated from the source.\n\n| Component | Elements | What it is |\n| --- | --- | --- |\n${rows.join('\n')}\n`,
+  `---\ntitle: Components\ndescription: Every Halftone element, with live examples and its API.\nsidebar:\n  order: 0\n  label: Overview\n---\n\n${index.length} components, ${index.reduce((n, c) => n + c.tags.length, 0)} elements. Each page has live examples from Storybook and the full API, generated from the source.\n\n| Component | What it is |\n| --- | --- |\n${rows.join('\n')}\n`,
 );
 writeFileSync(
   statsFile,

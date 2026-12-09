@@ -3,7 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 
 /**
- * Single-line text field with label, helper and error text, styled like Sentry's app fields. Participates in forms,
+ * Single-line text field with label, helper and error text, in a sunken well. Participates in forms,
  * constraint validation and form reset like a native input.
  *
  * @tag ht-input

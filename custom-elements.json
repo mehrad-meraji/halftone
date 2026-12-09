@@ -1443,7 +1443,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Button with a soft gradient face, a bright top edge, a thin outer edge and a long shadow,\nafter the Mullion kit's buttons. Hover lightens the face, press sinks it. Renders a link\nwhen `href` is set.",
+          "description": "Button with a soft gradient face, a bright top edge, a thin outer edge and a long shadow.\nHover lightens the face, press sinks it. Renders a link when `href` is set.",
           "name": "HtButton",
           "cssProperties": [
             {
@@ -4869,7 +4869,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Modal dialog on the native `<dialog>` element: focus trap, Escape to close and\ntop-layer stacking come from the browser.\n\nFooter buttons flush to the bottom edge with mixed corner radii (Taskscape's signature).\nPut the primary action first; `ht-button`s in the footer get `flush` set automatically.",
+          "description": "Modal dialog on the native `<dialog>` element: focus trap, Escape to close and\ntop-layer stacking come from the browser.\n\nFooter buttons flush to the bottom edge with mixed corner radii.\nPut the primary action first; `ht-button`s in the footer get `flush` set automatically.",
           "name": "HtDialog",
           "cssProperties": [
             {
@@ -6225,7 +6225,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Single-line text field with label, helper and error text, styled like Sentry's app fields. Participates in forms,\nconstraint validation and form reset like a native input.",
+          "description": "Single-line text field with label, helper and error text, in a sunken well. Participates in forms,\nconstraint validation and form reset like a native input.",
           "name": "HtInput",
           "cssProperties": [
             {
@@ -12797,7 +12797,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "On/off switch: a 40x24 track with a raised square knob that carries a cross or a tick,\nstyled after the settings toggles in Sentry's app. Form-associated.",
+          "description": "On/off switch: a 40x24 track with a raised square knob that carries a cross or a tick.\nForm-associated.",
           "name": "HtSwitch",
           "cssParts": [
             {

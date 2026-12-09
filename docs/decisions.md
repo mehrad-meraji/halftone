@@ -690,3 +690,13 @@ Trialled Synonym and Ranade (both Fontshare) against Geist, for body text and fo
 - **Not changed:** Chakra Petch for headings, IBM Plex Mono for code and eyebrows.
 - **The docs site follows the same fonts.** Synonym is the site's body font through `--ht-font-ui`, and each page's `h1` uses Ostrich Sans in capitals (`site/src/styles/theme.css`, up to 56px). Other headings stay on Chakra Petch.
 
+## 2026-12-10: Docs site polish after a design critique
+A critique of the docs site (27/40) found three gaps in what developers use most: the components index broke words on a phone, component pages had no code to copy, and the demo frames ignored dark mode. Two smaller ones: the sidebar did not show where you were, and component descriptions named the Mullion kit, Taskscape and Sentry.
+
+- **Usage section on every component page.** The generator (`site/scripts/gen-components.mjs`) writes the markup, the import line and the `halftone add` command. The markup is the first story with no `${}` in it, without inline styles. A hand-written `site/snippets/<folder>.html` wins (only `button` has one). 17 components have no static story, so their Usage shows the import and the copy command only.
+- **Demo frames follow the site theme** through Storybook's `theme` global, and reload when the reader switches theme. Each frame has its own title, for example "Live example: Primary".
+- **Components index has two columns.** The tags sit under the name, so a phone keeps both whole. Table cells break only at spaces now; code in a cell may still break anywhere.
+- **The sidebar opens on your own section.** Groups without the current page start closed, and the current link scrolls to the middle.
+- **Origin notes left the public text.** The JSDoc of button, input, dialog and switch no longer names the kit or other products, so the generated pages do not either. The origin stays here and in the specs.
+- **Not done:** a filter on the components index, and a docs stage sized to each component.
+

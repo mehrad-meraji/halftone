@@ -2,8 +2,8 @@ import { LitElement, css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 /**
- * On/off switch: a 40x24 track with a raised square knob that carries a cross or a tick,
- * styled after the settings toggles in Sentry's app. Form-associated.
+ * On/off switch: a 40x24 track with a raised square knob that carries a cross or a tick.
+ * Form-associated.
  *
  * @tag ht-switch
  * @summary Boolean switch.

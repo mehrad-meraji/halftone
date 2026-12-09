@@ -84,9 +84,17 @@ h3 {
   background: var(--ht-surface-muted);
   font-weight: 600;
 }
+/* Plain words break only at spaces, so a short first column stays whole ("Button", not "Butto/n").
+   Long code names (--ht-… properties) may still break anywhere, so they cannot widen the table. */
 .sl-markdown-content :is(th, td) {
   padding: 0.625rem 1rem;
+  overflow-wrap: break-word;
+}
+.sl-markdown-content :is(th, td) code {
   overflow-wrap: anywhere;
+}
+.sl-markdown-content :is(th, td):first-child {
+  min-width: 7.5rem;
 }
 .sl-markdown-content tbody :is(th, td) {
   border-top: 1px solid var(--sl-color-hairline);

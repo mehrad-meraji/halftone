@@ -2,9 +2,8 @@ import { LitElement, css, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 /**
- * Button with a soft gradient face, a bright top edge, a thin outer edge and a long shadow,
- * after the Mullion kit's buttons. Hover lightens the face, press sinks it. Renders a link
- * when `href` is set.
+ * Button with a soft gradient face, a bright top edge, a thin outer edge and a long shadow.
+ * Hover lightens the face, press sinks it. Renders a link when `href` is set.
  *
  * @tag ht-button
  * @summary Action control. Submits or resets its form like a native button, or navigates when `href` is set.

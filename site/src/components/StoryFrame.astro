@@ -21,19 +21,33 @@ const src = (id: string) => `${base}iframe.html?id=${id}&viewMode=story`;
       </div>
     )
   }
-  <iframe title="Live example" src={src(stories[0].id)} style={`height:${height}px`} loading="lazy"></iframe>
+  <iframe title={`Live example: ${stories[0].label}`} src={src(stories[0].id)} style={`height:${height}px`} loading="lazy"></iframe>
 </div>
 
 <script>
+  // The frame is a Storybook page, so it follows the site theme through Storybook's own `theme` global.
+  // Starlight sets data-theme before the body parses, so the first read is right and a lazy frame has not loaded yet.
+  const siteTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  const frameUrl = (base: string, id: string) => `${base}iframe.html?id=${id}&viewMode=story&globals=theme:${siteTheme()}`;
+
   document.querySelectorAll<HTMLElement>('.story-frame').forEach((root) => {
     const frame = root.querySelector('iframe')!;
     const base = root.dataset.base!;
+    const current = () => root.querySelector<HTMLButtonElement>('.story-tabs button[aria-pressed="true"]');
+    const firstId = () => current()?.dataset.id ?? new URL(frame.src).searchParams.get('id')!;
+    const show = (id: string) => {
+      frame.src = frameUrl(base, id);
+    };
+    show(firstId());
     root.querySelectorAll<HTMLButtonElement>('.story-tabs button').forEach((btn) => {
       btn.addEventListener('click', () => {
         root.querySelectorAll('.story-tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        frame.src = `${base}iframe.html?id=${btn.dataset.id}&viewMode=story`;
+        frame.title = `Live example: ${btn.textContent?.trim()}`;
+        show(btn.dataset.id!);
       });
     });
+    // Reload with the other theme when the reader switches it.
+    new MutationObserver(() => show(firstId())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   });
 </script>
 
