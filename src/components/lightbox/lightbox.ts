@@ -86,7 +86,7 @@ export class HtLightbox extends LitElement {
     :host { display: contents; }
     dialog {
       /* The scrim and the ink on it are fixed in both themes, as in ht-dialog. */
-      --_scrim: oklch(0.12 0.02 295 / 0.88);
+      --_scrim: oklch(0.12 0.02 270 / 0.88);
       --_ink: oklch(0.97 0.003 278);
       --_ink-soft: oklch(0.97 0.003 278 / 0.72);
       --_line: oklch(1 0 0 / 0.16);

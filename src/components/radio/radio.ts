@@ -87,16 +87,12 @@ export class HtRadio extends LitElement {
       color: var(--ht-text);
     }
     :host([disabled]) label,
-    :host([data-group-disabled]) label { cursor: not-allowed; opacity: 0.6; }
+    :host([data-group-disabled]) label { cursor: not-allowed; opacity: 0.4; }
     /*
      * A recessed round socket (the box) with a raised, glossy key (the ::after face) when checked.
-     * The socket keeps a 1px --ht-border-input outline so the control stays 3:1 against the page.
+     * The socket is the same well as a text input (sunken fill, --ht-shadow-well) and keeps a 1px --ht-border-input outline so the control stays 3:1 against the page.
      */
     .box {
-      --_well:
-        inset 0 1.5px 2.5px color-mix(in oklab, black 14%, transparent),
-        inset 0 0 0 1px color-mix(in oklab, black 4%, transparent),
-        0 1px 0 color-mix(in oklab, var(--ht-surface), white 60%);
       position: relative;
       box-sizing: border-box;
       flex: none;
@@ -104,13 +100,13 @@ export class HtRadio extends LitElement {
       place-items: center;
       width: var(--_box);
       height: var(--_box);
-      background: linear-gradient(180deg, color-mix(in oklab, var(--ht-surface-sunken), black 3%), var(--ht-surface-sunken));
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: 999px;
-      box-shadow: var(--_well);
+      box-shadow: var(--ht-shadow-well);
       transition: border-color 120ms cubic-bezier(0.72, 0, 0.16, 1), box-shadow 120ms cubic-bezier(0.72, 0, 0.16, 1);
     }
-    label:hover .box { border-color: var(--ht-text-muted); }
+    label:hover .box { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
     /* Checked: the outline turns a faint accent instead of grey. */
     :host([checked]) .box { border-color: color-mix(in oklab, var(--ht-accent) 38%, var(--ht-border-strong)); }
     :host([checked]) label:hover .box { border-color: color-mix(in oklab, var(--ht-accent) 55%, var(--ht-border-strong)); }
@@ -141,7 +137,7 @@ export class HtRadio extends LitElement {
     .box:has(input:active)::after { transform: translateY(0.5px) scale(0.97); }
     /* Positioned inside the 1px border, so -1px covers the whole circle. At sm the hit area grows to 24px (WCAG 2.5.8). */
     input { position: absolute; inset: min(-1px, calc((var(--_box) - 26px) / 2)); z-index: 2; margin: 0; opacity: 0; cursor: inherit; }
-    .box:has(input:focus-visible) { box-shadow: var(--_well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
+    .box:has(input:focus-visible) { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
   `;
 
   willUpdate() {

@@ -12,11 +12,11 @@ const ratio=(a,b)=>{const A=lum(oklch(a)),B=lum(oklch(b));const[x,y]=A>B?[A,B]:[
 const mix=(a,p,b)=>{const lab=([L,C,h])=>[L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)];
  const A=lab(a),B=lab(b),[L,x,y]=A.map((v,i)=>v*p+B[i]*(1-p));return [L,Math.hypot(x,y),Math.atan2(y,x)*180/Math.PI]};
 const T={
- light:{bg:[0.955,0.006,283],surface:[0.995,0.003,283],raised:[0.995,0.003,283],muted:[0.965,0.005,283],sunken:[0.94,0.008,283],text:[0.2,0.018,278],tmuted:[0.45,0.018,278],tsub:[0.5,0.018,278],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.378,0.145,292],accentSoft:[0.94,0.034,297],danger:[0.56,0.153,25],dangerInk:[0.99,0,355],dangerText:[0.45,0.145,23],dangerSoft:[0.95,0.025,20],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.797,0.014,283],borderInput:[0.64,0.018,283],inverse:[0.26,0.013,273],inverseInk:[0.97,0.003,278]},
- dark:{bg:[0.16,0.016,273],surface:[0.2,0.016,273],raised:[0.26,0.018,273],muted:[0.23,0.018,273],sunken:[0.14,0.015,273],text:[0.94,0.006,278],tmuted:[0.74,0.012,278],tsub:[0.68,0.016,278],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.89,0.111,300],accentSoft:[0.28,0.068,297],danger:[0.65,0.162,25],dangerInk:[0.18,0.025,25],dangerText:[0.78,0.119,25],dangerSoft:[0.27,0.06,25],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.4,0.024,273],borderInput:[0.52,0.024,273],inverse:[0.94,0.006,278],inverseInk:[0.2,0.016,278]}};
+ light:{bg:[0.896,0.006,270],surface:[0.982,0.002,270],raised:[1,0,0],muted:[0.936,0.005,270],sunken:[0.909,0.006,270],text:[0.191,0.008,270],tmuted:[0.426,0.014,270],tsub:[0.47,0.014,270],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.378,0.145,292],accentSoft:[0.94,0.034,297],danger:[0.56,0.153,25],dangerInk:[0.99,0,355],dangerText:[0.45,0.145,23],dangerSoft:[0.95,0.025,20],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.797,0.014,283],borderInput:[0.58,0.012,270],inverse:[0.26,0.013,273],inverseInk:[0.97,0.003,278]},
+ dark:{bg:[0.168,0.005,270],surface:[0.252,0.008,270],raised:[0.304,0.01,270],muted:[0.28,0.009,270],sunken:[0.177,0.005,270],text:[0.964,0.004,270],tmuted:[0.82,0.012,270],tsub:[0.74,0.014,270],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.89,0.111,300],accentSoft:[0.28,0.068,297],danger:[0.65,0.162,25],dangerInk:[0.18,0.025,25],dangerText:[0.78,0.119,25],dangerSoft:[0.27,0.06,25],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.4,0.024,273],borderInput:[0.56,0.012,270],inverse:[0.94,0.006,278],inverseInk:[0.2,0.016,278]}};
 // ht-code syntax colours, keep in step with --ht-code-* in tokens.css. Checked on the code background (sunken).
 const CODE={
- light:{keyword:[0.48,0.2,300],string:[0.48,0.13,150],number:[0.52,0.14,55],comment:[0.5,0.02,278],function:[0.5,0.14,250],property:[0.48,0.1,200],tag:[0.5,0.17,15],variable:[0.5,0.18,340]},
+ light:{keyword:[0.48,0.2,300],string:[0.48,0.13,150],number:[0.5,0.14,55],comment:[0.5,0.02,278],function:[0.5,0.14,250],property:[0.48,0.1,200],tag:[0.5,0.17,15],variable:[0.5,0.18,340]},
  dark:{keyword:[0.78,0.13,300],string:[0.8,0.13,150],number:[0.8,0.12,65],comment:[0.68,0.016,278],function:[0.78,0.11,245],property:[0.8,0.09,200],tag:[0.75,0.14,15],variable:[0.78,0.13,340]}};
 const rows=[];
 for(const th of ['light','dark']){const t=T[th];
@@ -42,18 +42,52 @@ for(const th of ['light','dark']){const t=T[th];
  add('toggle pressed count (accent-text) on face',t.accentText,t.raised);
  add('toggle pressed label (text) on face',t.text,t.raised);
  add('toggle pressed face vs track (informational, not held)',t.raised,t.sunken,1);
+ // The pressed item and the selected tab are a gradient face (raised, sinking 6% toward black). Check the darker bottom stop too.
+ const faceBottom=mix([0,0,0],.06,t.raised);
+ add('toggle pressed count (accent-text) on face bottom',t.accentText,faceBottom);
+ add('toggle pressed label (text) on face bottom',t.text,faceBottom);
+ add('tab label (text-muted) on tray (sunken)',t.tmuted,t.sunken);
+ add('tab label hover (text) on hover fill over tray',t.text,hover);
+ add('tab selected label (text) on face',t.text,t.raised);
+ add('tab selected label (text) on face bottom',t.text,faceBottom);
  add('button danger text',t.dangerInk,t.danger);
  add('button default text',t.text,t.raised);
+ // Button faces are gradients (see ht-button). Check the label on the extreme stops: primary lifts 4% toward white plus 3% on hover and sinks 8% toward black; danger lifts 2% plus 1.5% and sinks 6%.
+ const W=[1,0,0],K=[0,0,0];
+ add('button primary text on lightest stop (hover top)',t.accentInk,mix(W,.07,t.accent));
+ add('button primary text on darkest stop (bottom)',t.accentInk,mix(K,.08,t.accent));
+ add('button danger text on lightest stop (hover top)',t.dangerInk,mix(W,.035,t.danger));
+ add('button danger text on darkest stop (bottom)',t.dangerInk,mix(K,.06,t.danger));
+ add('button default text on hover top (text nudge 4%)',t.text,mix(t.text,.04,t.raised));
+ add('button default text on hover bottom (6% toward black, then 4% toward text)',t.text,mix(t.text,.04,mix(K,.06,t.raised)));
  add('button quiet text (on bg)',t.tmuted,t.bg);
  add('button quiet hover (text on bg)',t.text,t.bg);
  add('nav-item / tab text on bg',t.text,t.bg);
  add('placeholder subtle on surface',t.tsub,t.surface);
+ // Text fields sit in a sunken well (ht-input, ht-textarea, ht-select, ht-combobox).
+ add('placeholder subtle on sunken field',t.tsub,t.sunken);
+ add('field text-muted on sunken',t.tmuted,t.sunken);
+ add('field outline vs sunken fill (non-text)',t.borderInput,t.sunken,3);
+ const hovB=mix(t.text,.30,t.borderInput);
+ add('field outline vs page bg (non-text)',t.borderInput,t.bg,3);
+ add('field outline hovered vs surface (non-text)',hovB,t.surface,3);
+ add('field outline hovered vs sunken fill (non-text)',hovB,t.sunken,3);
+ add('combobox chip text on raised',t.tmuted,t.raised);
  add('input text on sunken-ish bg',t.text,t.sunken);
  add('accent-text on accent-soft',t.accentText,t.accentSoft);
  add('danger-text on danger-soft',t.dangerText,t.dangerSoft);
  add('tooltip text',t.inverseInk,t.inverse);
  add('toast and alert text on surface',t.text,t.surface);
  add('toast and alert description on surface',t.tmuted,t.surface);
+// Floating panels sit on a gradient face: raised, sinking 4% toward black. Check the darker bottom stop.
+ const panelBottom=mix([0,0,0],.04,t.raised);
+ add('panel text (text) on face bottom',t.text,panelBottom);
+ add('panel muted text (text-muted) on face bottom',t.tmuted,panelBottom);
+ add('panel subtle text (text-subtle) on face bottom',t.tsub,panelBottom);
+ add('panel hover text (text) on hover fill over face bottom',t.text,mix(t.text,.075,panelBottom));
+ add('panel accent text on face bottom',t.accentText,panelBottom);
+ add('plain toast description on face bottom',t.tmuted,panelBottom);
+ add('tooltip text on top stop (inverse lifted 8% toward white)',t.inverseInk,mix(W,.08,t.inverse));
  add('toast action text',t.inverseInk,t.inverse);
  add('toast cancel text',t.text,t.sunken);
  add('rich toast info',mix(t.info,.55,t.text),mix(t.info,.10,t.surface));
@@ -67,8 +101,17 @@ for(const th of ['light','dark']){const t=T[th];
  add('toast/alert warning icon (non-text)',mix(t.warning,.55,t.text),t.surface,3);
  add('switch icon (non-text) on surface',t.tmuted,t.surface,3);
  add('switch on track vs page bg (non-text)',t.accent,t.bg,3);
- add('switch knob vs on track (non-text)',t.surface,t.accent,3);
- add('switch tick on knob (non-text)',t.accentText,t.surface,3);
+ add('switch knob vs on track (non-text)',t.bg,t.accent,3);
+ add('switch tick on knob (non-text)',t.accentText,t.bg,3);
+// Checkbox, radio and switch share the field well: sunken socket, --ht-border-input outline.
+ add('checkbox/radio outline vs sunken socket (non-text)',t.borderInput,t.sunken,3);
+ add('checkbox/radio outline vs page bg (non-text)',t.borderInput,t.bg,3);
+ add('checkbox/radio outline vs surface (non-text)',t.borderInput,t.surface,3);
+ add('checkbox/radio outline hovered vs sunken socket (non-text)',mix(t.text,.30,t.borderInput),t.sunken,3);
+ add('checkbox/radio outline hovered vs page bg (non-text)',mix(t.text,.30,t.borderInput),t.bg,3);
+ add('checked key vs sunken socket (non-text)',t.accent,t.sunken,3);
+ add('check mark (white) on key, darkest stop (accent 26% toward black)',W,mix(K,.26,t.accent),3);
+ add('switch off rail vs page bg (informational, no outline today)',t.sunken,t.bg,1);
  add('focus ring vs surface (non-text)',(th==='light'?[0.5,0.108,273]:[0.75,0.113,273]),t.surface,3);
  add('field border vs surface (non-text)',t.borderInput,t.surface,3);
 }

@@ -133,17 +133,13 @@ export class HtCheckbox extends LitElement {
       color: var(--ht-text);
     }
     :host([disabled]) label,
-    :host([data-group-disabled]) label { cursor: not-allowed; opacity: 0.6; }
+    :host([data-group-disabled]) label { cursor: not-allowed; opacity: 0.4; }
     /*
      * A recessed socket (the box) with a raised, glossy key (the ::after face) that appears when
-     * checked. The socket has the same faint fill as a text input, and keeps a 1px --ht-border-input outline
-     * so the control stays 3:1 against the page.
+     * checked. The socket is the same well as a text input (sunken fill, --ht-shadow-well), and keeps a
+     * 1px --ht-border-input outline so the control stays 3:1 against the page.
      */
     .box {
-      --_well:
-        inset 0 1.5px 2.5px color-mix(in oklab, black 14%, transparent),
-        inset 0 0 0 1px color-mix(in oklab, black 4%, transparent),
-        0 1px 0 color-mix(in oklab, var(--ht-surface), white 60%);
       position: relative;
       box-sizing: border-box;
       flex: none;
@@ -152,13 +148,13 @@ export class HtCheckbox extends LitElement {
       width: var(--_box);
       height: var(--_box);
       color: white;
-      background: color-mix(in oklch, var(--ht-text) 3%, transparent);
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: var(--_r);
-      box-shadow: var(--_well);
+      box-shadow: var(--ht-shadow-well);
       transition: border-color 120ms cubic-bezier(0.72, 0, 0.16, 1), box-shadow 120ms cubic-bezier(0.72, 0, 0.16, 1);
     }
-    label:hover .box { border-color: var(--ht-text-muted); }
+    label:hover .box { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
     /* Checked: the outline turns a faint accent instead of grey. */
     :host([checked]) .box,
     :host([indeterminate]) .box { border-color: color-mix(in oklab, var(--ht-accent) 38%, var(--ht-border-strong)); }
@@ -206,7 +202,7 @@ export class HtCheckbox extends LitElement {
       cursor: inherit;
     }
     .box:has(input:focus-visible) {
-      box-shadow: var(--_well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus);
+      box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus);
     }
     svg {
       grid-area: 1 / 1;

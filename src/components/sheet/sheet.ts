@@ -87,7 +87,7 @@ export class HtSheet extends LitElement {
       max-height: none;
       overflow: hidden;
       color: var(--ht-text);
-      background: var(--ht-surface);
+      background: var(--ht-surface-float);
       border: 0 solid var(--ht-border-strong);
       box-shadow: var(--ht-shadow-md);
       --_from: translateX(100%);
@@ -96,7 +96,7 @@ export class HtSheet extends LitElement {
     dialog[open]::backdrop { animation: fade var(--_dur) var(--ht-ease); }
     dialog.closing { animation: slide var(--_dur) var(--ht-ease) reverse forwards; }
     dialog.closing::backdrop { animation: fade var(--_dur) var(--ht-ease) reverse forwards; }
-    dialog::backdrop { background: oklch(0.12 0.02 295 / 0.55); backdrop-filter: blur(3px); }
+    dialog::backdrop { background: oklch(0.12 0.02 270 / 0.55); backdrop-filter: blur(3px); }
     @keyframes slide { from { transform: var(--_from); } }
     @keyframes fade { from { opacity: 0; backdrop-filter: blur(0); } }
 
@@ -196,7 +196,7 @@ export class HtSheet extends LitElement {
     }
     :host([glass]) footer { border-top-color: color-mix(in oklab, var(--ht-text) 10%, transparent); }
     /* A lighter scrim, so the glass has colour to blur. */
-    :host([glass]) dialog::backdrop { background: oklch(0.12 0.02 295 / 0.2); }
+    :host([glass]) dialog::backdrop { background: oklch(0.12 0.02 270 / 0.2); }
   `;
 
   /** Opens the sheet. */

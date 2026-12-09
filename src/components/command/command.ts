@@ -114,10 +114,10 @@ export class HtCommand extends LitElement {
       overflow: hidden;
       font: 400 0.875rem/1.5 var(--ht-font-ui);
       color: var(--ht-text);
-      background: var(--ht-surface);
+      background: var(--ht-surface-float);
       border: 1px solid var(--ht-border-strong);
       border-radius: var(--ht-radius-lg);
-      box-shadow: var(--ht-shadow-md);
+      box-shadow: var(--ht-shadow-float);
     }
     :host([glass]) .shell {
       background: var(--ht-glass-panel-bg);
@@ -163,7 +163,7 @@ export class HtCommand extends LitElement {
       dialog[open] { opacity: 0; transform: translateY(-8px) scale(0.96); }
       dialog[open]::backdrop { opacity: 0; backdrop-filter: blur(0); }
     }
-    dialog::backdrop { background: oklch(0.12 0.02 295 / 0.55); }
+    dialog::backdrop { background: oklch(0.12 0.02 270 / 0.55); }
     dialog .shell { max-height: calc(100vh - 8rem); }
     @media (prefers-reduced-motion: reduce) {
       dialog, dialog::backdrop { transition: none; }
@@ -210,7 +210,7 @@ export class HtCommand extends LitElement {
       white-space: nowrap;
     }
     /* A lighter scrim, so the glass has colour to blur. */
-    :host([glass]) dialog::backdrop { background: oklch(0.12 0.02 295 / 0.2); }
+    :host([glass]) dialog::backdrop { background: oklch(0.12 0.02 270 / 0.2); }
   `;
 
   get #input() {

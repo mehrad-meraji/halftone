@@ -64,8 +64,10 @@ export class HtTabs extends LitElement {
       align-items: center;
       gap: 4px;
       padding: 4px;
-      background: color-mix(in oklab, var(--ht-text) 5%, transparent);
+      /* A pressed-in tray, as in ht-toggle-group. */
+      background: var(--ht-surface-sunken);
       border-radius: var(--ht-radius-lg);
+      box-shadow: var(--ht-shadow-well), inset 0 0 0 1px var(--ht-border);
     }
     /* Only the track shrinks; the host and the panels keep the full width. */
     :host([fit]) .list { width: fit-content; }
@@ -214,7 +216,7 @@ export class HtTab extends LitElement {
       padding: 4px 6px;
       font: 400 0.875rem/1.25rem var(--ht-font-ui);
       white-space: nowrap;
-      color: var(--ht-text);
+      color: var(--ht-text-muted);
       cursor: pointer;
       user-select: none;
       background: transparent;
@@ -222,18 +224,18 @@ export class HtTab extends LitElement {
       border-radius: var(--ht-radius-md);
       transition: background-color 120ms;
     }
-    :host(:hover) .tab { background: color-mix(in oklab, var(--ht-text) 7.5%, transparent); }
-    /*
-     * The pill is lighter than the track in both themes: a touch of white over the surface, and a
-     * hairline edge. Plain --ht-surface sat darker than the track in dark mode.
-     */
+    :host(:hover) .tab { color: var(--ht-text); background: color-mix(in oklab, var(--ht-text) 7.5%, transparent); }
+    /* The selected tab is a small raised face, as the pressed item in ht-toggle-group: gradient, top highlight, hairline edge, soft shadow. */
     :host([selected]) .tab {
-      background: color-mix(in oklab, var(--ht-surface), white 12%);
-      border-color: color-mix(in oklab, var(--ht-text) 14%, transparent);
-      box-shadow: var(--ht-shadow-xs);
+      color: var(--ht-text);
+      background: linear-gradient(var(--ht-surface-raised), color-mix(in oklab, var(--ht-surface-raised), black 6%));
+      box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent),
+        0 0 0 1px color-mix(in oklab, var(--ht-text) 10%, transparent),
+        0 6px 8px -6px color-mix(in oklab, black 30%, transparent);
     }
     :host(:focus-visible) .tab { outline: 2px solid var(--ht-focus); outline-offset: 1px; }
-    :host([disabled]) .tab { opacity: 0.5; cursor: not-allowed; background: transparent; }
+    :host([disabled]) .tab { opacity: 0.4; cursor: not-allowed; background: transparent; box-shadow: none; }
     ::slotted([slot='prefix']) { flex: none; width: 16px; height: 16px; }
   `;
 

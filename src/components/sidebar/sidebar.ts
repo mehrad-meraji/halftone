@@ -159,7 +159,7 @@ export class HtSidebar extends LitElement {
     }
     dialog[open] { display: flex; transform: none; }
     dialog::backdrop {
-      background: oklch(0.12 0.02 295 / 0.55);
+      background: oklch(0.12 0.02 270 / 0.55);
       opacity: 0;
       transition:
         opacity var(--ht-duration) var(--ht-ease),

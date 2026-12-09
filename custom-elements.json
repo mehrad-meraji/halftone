@@ -1443,7 +1443,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Keycap button, modelled on the buttons in Sentry's app (sentry.io/auth/login). The face\nsits raised over a plate: it lifts 1px on hover and presses flush on click. Renders a\nlink when `href` is set.",
+          "description": "Button with a soft gradient face, a bright top edge, a thin outer edge and a long shadow,\nafter the Mullion kit's buttons. Hover lightens the face, press sinks it. Renders a link\nwhen `href` is set.",
           "name": "HtButton",
           "cssProperties": [
             {
@@ -1458,7 +1458,7 @@
               "name": "base"
             },
             {
-              "description": "The wrapper around the label and affixes. It rides with the face.",
+              "description": "The wrapper around the label and affixes. It moves 1px down when the button is pressed.",
               "name": "label"
             }
           ],
@@ -1481,7 +1481,7 @@
               "kind": "field",
               "name": "variant",
               "privacy": "public",
-              "description": "`primary` accent keycap, `default` neutral keycap, `danger` red keycap, `quiet` flat with a hover tint.",
+              "description": "`primary` accent face, `default` neutral face, `danger` red face, `quiet` flat with a hover tint.",
               "type": {
                 "text": "'primary' | 'default' | 'danger' | 'quiet'"
               },
@@ -1566,7 +1566,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Fills its container's height with no lift. Set automatically by `ht-dialog` footers.",
+              "description": "Fills its container's height with a flat face. Set automatically by `ht-dialog` footers.",
               "default": "false",
               "attribute": "flush",
               "reflects": true
@@ -1575,7 +1575,7 @@
           "attributes": [
             {
               "name": "variant",
-              "description": "`primary` accent keycap, `default` neutral keycap, `danger` red keycap, `quiet` flat with a hover tint.",
+              "description": "`primary` accent face, `default` neutral face, `danger` red face, `quiet` flat with a hover tint.",
               "type": {
                 "text": "'primary' | 'default' | 'danger' | 'quiet'"
               },
@@ -1641,7 +1641,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Fills its container's height with no lift. Set automatically by `ht-dialog` footers.",
+              "description": "Fills its container's height with a flat face. Set automatically by `ht-dialog` footers.",
               "default": "false",
               "fieldName": "flush"
             }

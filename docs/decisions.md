@@ -571,3 +571,76 @@ Source: `2026-10-28-halftone-gaps.md` in Taskscape, section 3 (fields and displa
 
 ## 2026-11-16: Small checkbox key fills its socket
 At `sm` (16px) the checked key no longer sits 1px inside the outline; it fills the socket up to the border. At that size the 1px gap read as a second outline rather than depth. `md` and `lg` keep the 1px inset. The key radius stays concentric with the socket (outer radius minus the border and the inset), set by a `--_key-inset` variable per size.
+
+## 2026-12-09: Neutrals follow the Mullion kit
+Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-grey (hue 270, chroma under 0.015), using DIXI's Mullion kit as the reference for depth. Token names are unchanged. Spec: `docs/specs/2026-12-09-colour-refresh.md`. Only measured values were taken from the kit, no code.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--ht-bg` | 0.896 (was 0.955) | 0.168 |
+| `--ht-surface` | 0.982 (was 0.995) | 0.252 (was 0.20) |
+| `--ht-surface-muted` | 0.936 (was 0.965) | 0.28 (was 0.23) |
+| `--ht-surface-sunken` | 0.909 (was 0.94) | 0.177 (was 0.14) |
+| `--ht-surface-raised` | 1.0 | 0.304 (was 0.26) |
+
+- **Borders are translucent.** `--ht-border` is 8% and `--ht-border-strong` 16% of the text colour (black ink in light, white in dark), so they read on every surface step. `--ht-border-input` stays solid, because it must keep 3:1.
+- **Shadows lose the violet tint.**
+- **Forced by contrast checks:** light `--ht-text-subtle` 0.50 to 0.47 and `--ht-code-number` 0.52 to 0.50 (header eyebrow on a dot, code on the darker sunken). Dark `--ht-text-subtle` 0.68 to 0.74 and `--ht-text-muted` 0.74 to 0.82 (eyebrow on a dot over the lighter muted surface).
+- **`ht-switch` knob** now uses `--ht-bg`, not `--ht-surface`. On the lighter dark surface the knob fell to 2.83:1 against the accent track.
+- **Unchanged:** accent family, status colours, inverse, glass and dot-screen formulas. Shapes (radii, wells, rims, gradients) are phase two, one component at a time.
+
+## 2026-12-09: Button takes the Mullion kit's face
+`ht-button` drops the Sentry keycap (plate, 2px lift, bouncy motion) for a soft gradient face. The 6px radius, the 24/28/32/36px sizes, the variants and every attribute, slot and part stay. Spec: `docs/specs/2026-12-09-button-shape.md`. Pill corners and the kit's 36/40/44 sizes were rejected: they break the radii rule and the pairing with `ht-input`.
+
+- **Face:** vertical gradient, `inset 0 1px 0` top highlight, a 1px outer edge (`0 0 0 1px`), and a long shadow with negative spread (`0 8px 12px -10px` default, `0 12px 20px -12px` primary and danger).
+- **Default:** `--ht-surface-raised` down to the same colour mixed 6% toward black (so the bottom is darker in both themes). Edge is `--ht-text` at 10%.
+- **Primary and danger:** the fill lifted toward white at the top and sunk toward black at the bottom. Edge is the fill mixed 45% toward black.
+- **Hover:** the gradient moves a little (toward the text colour on default, toward white on the coloured faces). No movement.
+- **Pressed:** flat bottom colour, `inset 0 2px 4px` shadow, label 1px down.
+- **Focus:** 2px `--ht-surface` gap, then a 2px `--ht-focus` ring, on every variant. The dotted inner border is gone.
+- **Disabled:** opacity 0.4 (was 0.55).
+- **`flush`** (dialog footers) keeps its flat fill. Hover and press mix the fill 4% and 8% toward black instead of using `filter: brightness`.
+- **Contrast limits the gradient.** White label on the accent face keeps 4.5:1 only up to a 4% lift plus 3% hover and an 8% sink (spec said 6% and 8%). The danger fill has less room: 2% lift, 1.5% hover, 6% sink. `scripts/contrast.mjs` checks the lightest and darkest stop of every face.
+- Only measured values were taken from the kit, no code.
+
+## 2026-12-09: Text fields become a well (Mullion kit)
+`ht-input`, `ht-textarea`, `ht-select` and `ht-combobox` change together, because they share one field recipe. Heights (28/32/36/40px), the 6px radius, padding, attributes, slots, parts and events are unchanged. Spec: `docs/specs/2026-12-09-field-shape.md`.
+
+- **Well:** the fill is `--ht-surface-sunken`. New token `--ht-shadow-well` (set per theme) gives a soft shadow inside the top edge and a 1px light line under the bottom edge. Light: `inset 0 1px 2px` ink at 12% and `0 1px 0` white at 85%. Dark: black at 24% and white at 5%.
+- **Outline stays solid.** The kit's well has only a faint edge, which would fail WCAG 1.4.11. `--ht-border-input` keeps 3:1. Light `--ht-border-input` went 0.60 to 0.58 so it also keeps 3:1 on the sunken fill and on the page background (3.27 and 3.14).
+- **Hover:** the outline mixes 30% toward `--ht-text`. It only gets darker.
+- **Focus:** a 2px `--ht-surface` gap, then a 2px `--ht-focus` ring (as `ht-button`). Invalid uses `--ht-danger` for the ring and the outline.
+- **Disabled:** the whole control is at 0.4 opacity (via `:has(:disabled)`, so form-disabled fields too). The message below stays full strength.
+- **`bare`** stays flat, with the new focus ring.
+- **Combobox chips** are now raised faces (`--ht-surface-raised`, small drop shadow) because a sunken chip would vanish in a sunken field.
+- Only measured values were taken from the kit, no code.
+
+## 2026-12-09: Toggle group and tabs become trays (Mullion kit)
+`ht-toggle-group` and `ht-tabs` take the kit's segmented control. Layout, markup, API, radii, sizes and the 2px focus outline are unchanged. The kit's underline tabs were not adopted: that is a different layout, so it is better as a later `variant="underline"`. Spec: `docs/specs/2026-12-09-tray-shape.md`.
+
+- **Tray:** `--ht-surface-sunken` with `--ht-shadow-well` and the hairline ring (`inset 0 0 0 1px var(--ht-border)`). Tabs used to be a 5% tint.
+- **Selected face** (pressed item, selected tab): a vertical gradient from `--ht-surface-raised` to the same colour mixed 6% toward black, a top highlight, a hairline edge (`--ht-text` at 10%) and a small shadow (`0 6px 8px -6px`). Both components use the same recipe.
+- **Unselected tab label** is `--ht-text-muted` (was `--ht-text`), and `--ht-text` on hover and when selected, as the toggle group already did. The weight stays 400 for tabs: changing it on select would make the bar jump.
+- **Disabled:** opacity 0.4 (was 0.5 and 0.55).
+- **Fix to the button face:** the default button's bottom stop was mixed toward `--ht-text`, which made the gradient run backwards in dark mode (lighter at the bottom). It now mixes toward black, so the bottom is darker in both themes. The same rule is used here.
+- `ht-toggle` (one pressed button) is unchanged; its pressed state is an accent tint.
+
+## 2026-12-09: Floating panels take the kit's raised face and long shadow (Mullion kit)
+Menu, popover, select, combobox, command, dialog, alert dialog, sheet, toast and tooltip take the kit's overlay recipe. Radii (2/6/10px), menu row sizes, motion, placement, parts and API are unchanged. The `glass` variants and rich (tinted) toasts are unchanged. Spec: `docs/specs/2026-12-09-overlay-shape.md`.
+
+- **New tokens** (light, dark media query and `[data-theme='dark']`): `--ht-shadow-float` (tight 1px contact shadow plus `0 16px 32px -14px`), `--ht-shadow-modal` (`0 32px 64px -24px`), both with a top highlight, and `--ht-surface-float` (`--ht-surface-raised` fading 4% toward black). The face token is repeated in each theme block on purpose: a `var()` inside a custom property is resolved where it is declared, so a `[data-theme='dark']` wrapper would keep the light values otherwise.
+- **Panels** use `--ht-surface-float` and `--ht-shadow-float`; dialog and alert dialog use `--ht-shadow-modal`. Dark panels are now lighter (raised, not surface), as in the kit.
+- **Sheet** takes the face only. It is fixed to a screen edge, so a drop shadow pulled in at the sides would hardly show. Sidebar drawer, lightbox and dropzone keep `--ht-shadow-md`, which stays as a token.
+- **Tooltip:** a gradient from the inverse colour lifted 8% toward white (so it is lighter at the top in both themes) to the inverse colour, and a `0 8px 16px -6px` shadow.
+- **Toast:** plain tones take the panel face and `--ht-shadow-float`. Rich tones keep their flat tint.
+- **Scrim fix:** the backdrops in dialog, alert dialog, command, sheet, sidebar and lightbox still used the old violet hue 295. They now use 270, like the neutrals.
+
+## 2026-12-09: Checkbox, radio and switch share the field well (Mullion kit)
+The kit's selection controls are flat (a raised box, a solid accent box, a pill switch). Halftone's are a recessed socket with a raised glossy key, which already matches the well-and-raised-face language of fields, buttons and trays, so that look stays. Only the shared mechanics were taken. Spec: `docs/specs/2026-12-09-selection-shape.md`.
+
+- **Socket:** `--ht-surface-sunken` and `--ht-shadow-well` on the checkbox box, the radio circle and the off switch rail. They were a 3% tint, a gradient and a 6% tint with their own inset shadows. The local `--_well` shadow is gone. The 1px `--ht-border-input` outline stays (3:1).
+- **Hover, off:** the outline moves 30% toward `--ht-text`, as on the fields (was `--ht-text-muted`).
+- **Disabled:** opacity 0.4 on all three (was 0.6).
+- **Unchanged:** the glossy key, squircle corners, checked outline tint, focus gap-and-ring, sizes, motion, group layouts and the API. The switch knob keeps `--ht-bg` so it holds 3:1 against the accent track in both themes; a raised-face knob would fail that in dark mode.
+- **Known gap, not fixed here:** the off switch rail has no outline, so against WCAG 1.4.11 it relies on the knob's border and icon. A row in `scripts/contrast.mjs` records it as informational.
+

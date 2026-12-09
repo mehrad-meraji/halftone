@@ -72,10 +72,11 @@ export class HtTooltip extends LitElement {
       padding: 4px 8px;
       font: 400 0.75rem/1rem var(--ht-font-ui);
       color: var(--ht-inverse-ink);
-      background: var(--ht-inverse);
+      /* The dark button face: a lift toward white at the top (lighter at the top in both themes), a short soft shadow. */
+      background: linear-gradient(color-mix(in oklab, var(--ht-inverse), white 8%), var(--ht-inverse));
       border: 0;
       border-radius: var(--ht-radius-md);
-      box-shadow: var(--ht-shadow-sm);
+      box-shadow: 0 8px 16px -6px color-mix(in oklab, black 45%, transparent);
       overflow: visible;
       pointer-events: none;
       opacity: 0;
