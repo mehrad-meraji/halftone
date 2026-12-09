@@ -653,6 +653,15 @@ The kit has no prompt box and no toggle button. The prompt and the emoji picker'
 - **Toggle, focus and disabled:** focus is the button's gap-and-ring (was a 2px outline); disabled opacity 0.4 (was 0.55). A disabled toggle gets no hover fill.
 - **Not touched:** `ht-number` (a rolling-digit display, not a field), radii, sizes, and the prompt's auto-grow, `ht-submit` and placeholder hint.
 
+## 2026-12-10: Three small page blocks from the kit's screens (Mullion kit)
+The kit has 30 screens; Halftone's 20 blocks already cover most of them (dashboard, sign in, settings, members, lists, detail, activity, wizard). Menus, modals and the command palette are components. The gaps were compared in `docs/specs/2026-12-10-kit-blocks.md`. Only the page type was taken from the kit. The blocks are written fresh from `ht-*` elements, with their own text.
+
+- **Added:** `reset-password-01` (one email field and a Send Reset Link button), `new-password-01` (two password fields and a live rules checklist) and `not-found-01` (a 404 page with Go Home and Go Back, three useful links and a search hint). All three compose existing components only, in the centred-card layout of `login-01` and `interstitial-01`.
+- **Notes carry the rules:** reset-password never says whether an account exists; new-password keeps the checklist in step with the server's rules and keeps hidden "Met:" and "Not met:" words so a rule's state does not rely on colour or icon; not-found says to serve the 404 status and describes the 500 version as a How to adapt step, not a second block.
+- **Left out:** the two-step check (6-digit code). It needs a code input component; a block that fakes it with six unrelated inputs would teach a bad pattern.
+- **For later specs, one batch at a time:** `chat-01` (uses `ht-prompt`), `integrations-01` and `approvals-01`. Each needs its own design choices. (`notifications-01` and `billing-01` were first on this list and shipped in their own spec, below.)
+- **Axe note:** the root of `reset-password-01` and `new-password-01` is a `<section>`, as in `login-01`, so axe's `region` rule fires on them when it is not turned off. The project runner (`scripts/a11y-runner.js`) turns it off, because a block is a fragment inside an app's `<main>`. Every other rule passes.
+
 ## 2026-12-10: Notifications and billing blocks (Mullion kit)
 The kit has settings sub-pages for notifications and billing. Halftone's `settings-01` has only a short notifications section, and `invoice-01` shows one invoice, not the account's billing. Two blocks fill that gap: `notifications-01` and `billing-01`. Spec: `docs/specs/2026-12-10-settings-pages-blocks.md`. No new components or tokens, and no kit copy or data.
 
@@ -667,6 +676,7 @@ Trialled in Storybook against Badeen Display, Sniglet Extra Bold, Junicode and B
 
 - **New token `--ht-font-title`:** `'Ostrich Sans', var(--ht-font-display)`. Heavy is weight 700 and is used for the `h1` of a block. Bold is weight 600 and is used for big numbers (`.dash-value`, `.st-value`, `.inv-total`, `.bill-amount`). One family with two weights, so the weights also map onto the Chakra Petch fallback.
 - **Numbers use Bold, not Heavy.** Medium was tried and is too thin: the comma and the point nearly vanish at 40px.
+- **All 22 blocks with a page title are covered,** including `reset-password-01`, `new-password-01` and `not-found-01` (merged from #51 after this change was written).
 - **Titles are 40px (48px on `search-home-01`) in capitals with 0.02em letter spacing.** The font is narrow, so the old 24px was too small. `search-home-01` keeps a 40px title at phone width (was 28px). `inbox-01` and `search-results-01` keep Chakra Petch: their `h1` is a compact pane heading at 20px, too small for this font.
 - **Only short text.** Card titles, dialog titles, headings inside sections and body text stay on Chakra Petch.
 - **Not bundled.** As with the other faces, the package does not ship the font. The docs site and Storybook host the two web files with the licence (`site/public/fonts/`), and the Typography page shows how to load them. The licence is the SIL Open Font License 1.1; the files are used unmodified.
