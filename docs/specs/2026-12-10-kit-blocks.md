@@ -1,6 +1,6 @@
 # Blocks from the Mullion kit's screens
 
-Status: approved (three small pages), building. Last item of the kit refresh. Research: vault note `Projects/halftone/ideas/2026-12-09-mullion-kit-comparison.md` (screen list).
+Status: approved (three small pages) and built (2026-12-10). Final notes are in `docs/decisions.md`. Last item of the kit refresh. Research: vault note `Projects/halftone/ideas/2026-12-09-mullion-kit-comparison.md` (screen list).
 
 ## Intent
 
