@@ -1,0 +1,221 @@
+<section data-block="billing-01">
+  <style>
+    [data-block='billing-01'] {
+      box-sizing: border-box;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      gap: 24px;
+      font: 400 0.875rem/1.5 var(--ht-font-ui);
+      color: var(--ht-text);
+    }
+    [data-block='billing-01'] .bill-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    [data-block='billing-01'] h1 {
+      margin: 0 0 4px;
+      font: 600 1.5rem/1.2 var(--ht-font-display);
+    }
+    [data-block='billing-01'] .bill-lede {
+      margin: 0;
+      color: var(--ht-text-muted);
+    }
+    [data-block='billing-01'] h2 {
+      margin: 0;
+      font: 600 1rem/1.4 var(--ht-font-display);
+    }
+    [data-block='billing-01'] .bill-body {
+      display: grid;
+      gap: 16px;
+    }
+    [data-block='billing-01'] .bill-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+    [data-block='billing-01'] .bill-amount {
+      font: 600 2rem/1.1 var(--ht-font-display);
+    }
+    [data-block='billing-01'] .bill-muted {
+      color: var(--ht-text-muted);
+    }
+    [data-block='billing-01'] .bill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    [data-block='billing-01'] .bill-usage {
+      display: grid;
+      gap: 16px;
+    }
+    [data-block='billing-01'] .bill-meter {
+      display: grid;
+      gap: 4px;
+    }
+    [data-block='billing-01'] .bill-meter-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ht-text-muted);
+      font-size: 0.8125rem;
+    }
+    [data-block='billing-01'] .bill-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    [data-block='billing-01'] .bill-mono {
+      font-family: var(--ht-font-mono);
+    }
+    [data-block='billing-01'] .bill-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      [data-block='billing-01'] {
+        padding: 16px;
+      }
+      [data-block='billing-01'] .bill-pair {
+        grid-template-columns: 1fr;
+      }
+      [data-block='billing-01'] .bill-wide {
+        display: none;
+      }
+    }
+  </style>
+
+  <div class="bill-head">
+    <div>
+      <h1>Billing</h1>
+      <p class="bill-lede">Your plan, what you have used, and what you have paid.</p>
+    </div>
+    <ht-button variant="primary">Change Plan</ht-button>
+  </div>
+
+  <ht-card>
+    <h2 slot="header">Plan</h2>
+    <ht-tag slot="actions" tone="success">Active</ht-tag>
+    <div class="bill-body">
+      <div class="bill-price">
+        <span class="bill-amount">$480</span>
+        <span class="bill-muted">per month · Team plan, billed monthly</span>
+      </div>
+      <ht-description-list layout="inline" density="compact">
+        <ht-description-item label="Billing Cycle">Monthly, in USD</ht-description-item>
+        <ht-description-item label="Runs Included">50,000 a month</ht-description-item>
+        <ht-description-item label="Renews On"><time datetime="2026-12-01">1 Dec 2026</time></ht-description-item>
+      </ht-description-list>
+      <div class="bill-row">
+        <ht-button variant="default" href="#">Compare Plans</ht-button>
+        <ht-button variant="quiet">Cancel Plan</ht-button>
+      </div>
+    </div>
+  </ht-card>
+
+  <ht-card>
+    <h2 slot="header">Usage This Month</h2>
+    <span slot="actions" class="bill-muted">Resets 1 Dec</span>
+    <div class="bill-usage">
+      <div class="bill-meter">
+        <ht-progress label="Runs" value="31240" max="50000"></ht-progress>
+        <div class="bill-meter-note"><span>31,240 of 50,000</span><span>At this pace you use about 40,000.</span></div>
+      </div>
+      <div class="bill-meter">
+        <ht-progress label="AI Answers" value="1880" max="2000" tone="warning"></ht-progress>
+        <div class="bill-meter-note"><span>1,880 of 2,000</span><span>Almost full</span></div>
+      </div>
+      <div class="bill-meter">
+        <ht-progress label="Log Storage" value="3.1" max="10" tone="neutral"></ht-progress>
+        <div class="bill-meter-note"><span>3.1 of 10 GB</span></div>
+      </div>
+      <div class="bill-meter">
+        <ht-progress label="Seats" value="7" max="10" tone="neutral"></ht-progress>
+        <div class="bill-meter-note"><span>7 of 10</span></div>
+      </div>
+    </div>
+  </ht-card>
+
+  <div class="bill-pair">
+    <ht-card>
+      <h2 slot="header">Payment Method</h2>
+      <ht-button slot="actions" variant="quiet" size="xs">Update</ht-button>
+      <div class="bill-body">
+        <div>
+          <div><strong>Visa</strong> ending in <span class="bill-mono">4242</span></div>
+          <div class="bill-muted">Expires 08/28 · Ada Lovelace</div>
+        </div>
+        <div class="bill-muted">Next charge: $480.00 on <time datetime="2026-12-01">1 Dec 2026</time></div>
+      </div>
+    </ht-card>
+
+    <ht-card>
+      <h2 slot="header">Billing Details</h2>
+      <ht-button slot="actions" variant="quiet" size="xs">Edit</ht-button>
+      <ht-description-list layout="inline" density="compact">
+        <ht-description-item label="Invoices Go To">billing@acme.dev</ht-description-item>
+        <ht-description-item label="Company">Acme Ltd</ht-description-item>
+        <ht-description-item label="Tax ID">Not added</ht-description-item>
+      </ht-description-list>
+    </ht-card>
+  </div>
+
+  <ht-card>
+    <h2 slot="header">Invoices</h2>
+    <ht-button slot="actions" variant="default" size="xs"><ht-icon slot="prefix" name="download-simple"></ht-icon>Download All</ht-button>
+    <ht-table>
+      <ht-table-head>
+        <ht-table-row>
+          <ht-table-header>Invoice</ht-table-header>
+          <ht-table-header class="bill-wide">Date</ht-table-header>
+          <ht-table-header align="end">Amount</ht-table-header>
+          <ht-table-header>Status</ht-table-header>
+          <ht-table-header><span class="bill-sr">Download</span></ht-table-header>
+        </ht-table-row>
+      </ht-table-head>
+      <ht-table-body>
+        <ht-table-row>
+          <ht-table-cell><span class="bill-mono">INV-0112</span></ht-table-cell>
+          <ht-table-cell class="bill-wide"><time datetime="2026-11-01">1 Nov 2026</time></ht-table-cell>
+          <ht-table-cell align="end">$480.00</ht-table-cell>
+          <ht-table-cell><ht-tag tone="success">Paid</ht-tag></ht-table-cell>
+          <ht-table-cell><ht-button variant="quiet" size="xs"><ht-icon name="download-simple" label="Download invoice INV-0112"></ht-icon></ht-button></ht-table-cell>
+        </ht-table-row>
+        <ht-table-row>
+          <ht-table-cell><span class="bill-mono">INV-0101</span></ht-table-cell>
+          <ht-table-cell class="bill-wide"><time datetime="2026-10-01">1 Oct 2026</time></ht-table-cell>
+          <ht-table-cell align="end">$480.00</ht-table-cell>
+          <ht-table-cell><ht-tag tone="success">Paid</ht-tag></ht-table-cell>
+          <ht-table-cell><ht-button variant="quiet" size="xs"><ht-icon name="download-simple" label="Download invoice INV-0101"></ht-icon></ht-button></ht-table-cell>
+        </ht-table-row>
+        <ht-table-row>
+          <ht-table-cell><span class="bill-mono">INV-0093</span></ht-table-cell>
+          <ht-table-cell class="bill-wide"><time datetime="2026-09-01">1 Sep 2026</time></ht-table-cell>
+          <ht-table-cell align="end">$420.00</ht-table-cell>
+          <ht-table-cell><ht-tag tone="success">Paid</ht-tag></ht-table-cell>
+          <ht-table-cell><ht-button variant="quiet" size="xs"><ht-icon name="download-simple" label="Download invoice INV-0093"></ht-icon></ht-button></ht-table-cell>
+        </ht-table-row>
+        <ht-table-row>
+          <ht-table-cell><span class="bill-mono">INV-0081</span></ht-table-cell>
+          <ht-table-cell class="bill-wide"><time datetime="2026-08-01">1 Aug 2026</time></ht-table-cell>
+          <ht-table-cell align="end">$420.00</ht-table-cell>
+          <ht-table-cell><ht-tag tone="danger">Failed</ht-tag></ht-table-cell>
+          <ht-table-cell><ht-button variant="quiet" size="xs"><ht-icon name="download-simple" label="Download invoice INV-0081"></ht-icon></ht-button></ht-table-cell>
+        </ht-table-row>
+      </ht-table-body>
+    </ht-table>
+  </ht-card>
+
+  <ht-alert-dialog tone="danger" heading="Cancel the Team plan?" description="The plan runs until 1 Dec 2026. After that the workspace moves to the free plan, and runs stop at 1,000 a month. Your data stays." confirm-label="Cancel Plan"></ht-alert-dialog>
+</section>
