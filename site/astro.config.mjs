@@ -46,6 +46,11 @@ export default defineConfig({
         Search: './src/components/Search.astro',
       },
       head: [
+        {
+          // Ostrich Sans for --ht-font-title (page titles and big numbers inside the block previews).
+          tag: 'style',
+          content: `@font-face{font-family:'Ostrich Sans';src:url('${base.replace(/\/?$/, '/')}fonts/OstrichSans-Bold.woff2') format('woff2');font-weight:600;font-display:swap}@font-face{font-family:'Ostrich Sans';src:url('${base.replace(/\/?$/, '/')}fonts/OstrichSans-Heavy.woff2') format('woff2');font-weight:700;font-display:swap}`,
+        },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' } },
         {

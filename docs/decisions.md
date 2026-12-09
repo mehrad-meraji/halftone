@@ -662,3 +662,12 @@ The kit has settings sub-pages for notifications and billing. Halftone's `settin
 - **Phone width:** the matrix keeps three narrow channel columns and lets the event text wrap. The invoices table drops its Date column, the same way `list-01` drops its wide columns.
 - **Not in the blocks:** the settings sub-navigation (General, Notifications, Members, Billing). The notes say to put the pages in `app-shell-01`.
 
+## 2026-12-10: Ostrich Sans for page titles and big numbers
+Trialled in Storybook against Badeen Display, Sniglet Extra Bold, Junicode and Bagnard. Badeen and Sniglet were hard to read or too playful; Junicode and Bagnard read well but moved the kit from technical to editorial. Ostrich Sans Heavy fits the dry, technical tone and the files are small (about 13 KB each).
+
+- **New token `--ht-font-title`:** `'Ostrich Sans', var(--ht-font-display)`. Heavy is weight 700 and is used for the `h1` of a block. Bold is weight 600 and is used for big numbers (`.dash-value`, `.st-value`, `.inv-total`, `.bill-amount`). One family with two weights, so the weights also map onto the Chakra Petch fallback.
+- **Numbers use Bold, not Heavy.** Medium was tried and is too thin: the comma and the point nearly vanish at 40px.
+- **Titles are 40px (48px on `search-home-01`) in capitals with 0.02em letter spacing.** The font is narrow, so the old 24px was too small. `search-home-01` keeps a 40px title at phone width (was 28px). `inbox-01` and `search-results-01` keep Chakra Petch: their `h1` is a compact pane heading at 20px, too small for this font.
+- **Only short text.** Card titles, dialog titles, headings inside sections and body text stay on Chakra Petch.
+- **Not bundled.** As with the other faces, the package does not ship the font. The docs site and Storybook host the two web files with the licence (`site/public/fonts/`), and the Typography page shows how to load them. The licence is the SIL Open Font License 1.1; the files are used unmodified.
+

@@ -54,6 +54,8 @@
 
 
   --ht-font-display: 'Chakra Petch', 'Arial Narrow', system-ui, sans-serif;
+  /* Page titles and big numbers. Weight 700 (Heavy) for titles, 600 (Bold) for numbers. Falls back to the display face. */
+  --ht-font-title: 'Ostrich Sans', var(--ht-font-display);
   --ht-font-ui: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ht-font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 

@@ -1,24 +1,48 @@
 ---
 title: Typography
-description: Chakra Petch for headings, Geist for the interface, IBM Plex Mono for code and eyebrows.
+description: Ostrich Sans for page titles and big numbers, Chakra Petch for headings, Geist for the interface, IBM Plex Mono for code and eyebrows.
 sidebar:
   order: 2
 ---
 
-Three faces, each with one job. Fonts are not bundled; load them yourself or system fallbacks are used.
+Four faces, each with one job. Fonts are not bundled; load them yourself or fallbacks are used.
 
 | Token | Face | Used for |
 | --- | --- | --- |
-| `--ht-font-display` | Chakra Petch | Headings and titles |
+| `--ht-font-title` | Ostrich Sans | Page titles (Heavy, weight 700) and big numbers (Bold, weight 600). Falls back to the display face |
+| `--ht-font-display` | Chakra Petch | Headings inside components and sections |
 | `--ht-font-ui` | Geist | Controls, labels and body text |
 | `--ht-font-mono` | IBM Plex Mono | Code, shortcuts and small uppercase eyebrows |
 
 <div class="example">
   <div style="font:400 0.6875rem/1 var(--ht-font-mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--ht-text-subtle)">Eyebrow in mono</div>
-  <div style="font:600 1.75rem/1.2 var(--ht-font-display);margin-top:6px">A heading in Chakra Petch</div>
+  <div style="font:700 2.5rem/1 var(--ht-font-title);letter-spacing:0.02em;text-transform:uppercase;margin-top:6px">A page title in Ostrich Sans</div>
+  <div style="font:600 2.5rem/1 var(--ht-font-title);letter-spacing:0.02em;margin-top:8px">1,284 · $5,247.00</div>
+  <div style="font:600 1.25rem/1.2 var(--ht-font-display);margin-top:12px">A heading in Chakra Petch</div>
   <p style="font:400 0.875rem/1.5 var(--ht-font-ui);margin:8px 0 0;color:var(--ht-text-muted)">Body and control text in Geist. Labels use Title Case, sentences use sentence case, and the tone is dry.</p>
 </div>
 
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 ```
+
+## Page titles and numbers
+
+Ostrich Sans is tall and narrow, so it is only for short text: the `h1` of a block, and big numbers such as stat values and amounts. Titles are set in capitals with a little letter spacing. Do not use it for body text or for small headings, where it is hard to read. It has no Google Fonts file, so download Heavy and Bold from [The League of Moveable Type](https://www.theleagueofmoveabletype.com/ostrich-sans) (SIL Open Font License) and serve them yourself. Heavy takes weight 700 and Bold takes weight 600, so the usual `font-weight` picks the right file.
+
+```css
+@font-face {
+  font-family: 'Ostrich Sans';
+  src: url('/fonts/OstrichSans-Bold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ostrich Sans';
+  src: url('/fonts/OstrichSans-Heavy.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+```
+
+Without the files, `--ht-font-title` falls back to Chakra Petch at the same weights, so nothing breaks.
