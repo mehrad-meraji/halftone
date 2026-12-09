@@ -1,0 +1,238 @@
+<section data-block="notifications-01">
+  <style>
+    [data-block='notifications-01'] {
+      box-sizing: border-box;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      font: 400 0.875rem/1.5 var(--ht-font-ui);
+      color: var(--ht-text);
+    }
+    [data-block='notifications-01'] form {
+      display: grid;
+      gap: 24px;
+    }
+    [data-block='notifications-01'] .notif-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    [data-block='notifications-01'] h1 {
+      margin: 0 0 4px;
+      font: 600 1.5rem/1.2 var(--ht-font-display);
+    }
+    [data-block='notifications-01'] .notif-lede {
+      margin: 0;
+      color: var(--ht-text-muted);
+    }
+    [data-block='notifications-01'] .notif-actions {
+      display: flex;
+      gap: 8px;
+    }
+    [data-block='notifications-01'] h2 {
+      margin: 0;
+      font: 600 1rem/1.4 var(--ht-font-display);
+    }
+    [data-block='notifications-01'] .notif-body {
+      display: grid;
+      gap: 16px;
+    }
+    [data-block='notifications-01'] .notif-body p {
+      margin: 0;
+      color: var(--ht-text-muted);
+    }
+    [data-block='notifications-01'] .notif-tables {
+      display: grid;
+      gap: 16px;
+    }
+    [data-block='notifications-01'] .notif-chan {
+      width: 72px;
+    }
+    [data-block='notifications-01'] .notif-group {
+      font: 500 0.75rem/1 var(--ht-font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    [data-block='notifications-01'] .notif-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    [data-block='notifications-01'] .notif-checks {
+      display: grid;
+      gap: 12px;
+    }
+    [data-block='notifications-01'] .notif-note {
+      font-size: 0.8125rem;
+    }
+    @media (max-width: 720px) {
+      [data-block='notifications-01'] {
+        padding: 16px;
+      }
+      [data-block='notifications-01'] .notif-pair {
+        grid-template-columns: 1fr;
+      }
+      [data-block='notifications-01'] .notif-chan {
+        width: 56px;
+      }
+    }
+  </style>
+
+  <form action="#" method="post">
+    <div class="notif-head">
+      <div>
+        <h1>Notifications</h1>
+        <p class="notif-lede">Choose where each kind of alert reaches you.</p>
+      </div>
+      <div class="notif-actions">
+        <ht-button type="button" variant="default">Send a Test</ht-button>
+        <ht-button type="submit" variant="primary">Save Changes</ht-button>
+      </div>
+    </div>
+
+    <ht-card>
+      <h2 slot="header">Events</h2>
+      <div class="notif-body">
+        <p>Alerts about approvals stay on in the app, so nothing waits without you knowing.</p>
+        <div class="notif-tables">
+          <ht-table>
+            <ht-table-head>
+              <ht-table-row>
+                <ht-table-header><span class="notif-group">Approvals</span></ht-table-header>
+                <ht-table-header class="notif-chan" align="center">In App</ht-table-header>
+                <ht-table-header class="notif-chan" align="center">Email</ht-table-header>
+                <ht-table-header class="notif-chan" align="center">Chat</ht-table-header>
+              </ht-table-row>
+            </ht-table-head>
+            <ht-table-body>
+              <ht-table-row>
+                <ht-table-cell>An approval is waiting on you</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="approval-waiting-app" label="In App: An approval is waiting on you" checked disabled></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="approval-waiting-email" label="Email: An approval is waiting on you" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="approval-waiting-chat" label="Chat: An approval is waiting on you" checked></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+              <ht-table-row>
+                <ht-table-cell>Someone declines your request</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="approval-declined-app" label="In App: Someone declines your request" checked disabled></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="approval-declined-email" label="Email: Someone declines your request" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="approval-declined-chat" label="Chat: Someone declines your request"></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+            </ht-table-body>
+          </ht-table>
+
+          <ht-table>
+            <ht-table-head>
+              <ht-table-row>
+                <ht-table-header><span class="notif-group">Runs</span></ht-table-header>
+                <ht-table-header class="notif-chan" align="center">In App</ht-table-header>
+                <ht-table-header class="notif-chan" align="center">Email</ht-table-header>
+                <ht-table-header class="notif-chan" align="center">Chat</ht-table-header>
+              </ht-table-row>
+            </ht-table-head>
+            <ht-table-body>
+              <ht-table-row>
+                <ht-table-cell>A run fails</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-failed-app" label="In App: A run fails" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-failed-email" label="Email: A run fails" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-failed-chat" label="Chat: A run fails" checked></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+              <ht-table-row>
+                <ht-table-cell>A run is retried</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-retried-app" label="In App: A run is retried" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-retried-email" label="Email: A run is retried"></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-retried-chat" label="Chat: A run is retried"></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+              <ht-table-row>
+                <ht-table-cell>A run is slower than usual</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-slow-app" label="In App: A run is slower than usual" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-slow-email" label="Email: A run is slower than usual"></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="run-slow-chat" label="Chat: A run is slower than usual"></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+            </ht-table-body>
+          </ht-table>
+
+          <ht-table>
+            <ht-table-head>
+              <ht-table-row>
+                <ht-table-header><span class="notif-group">Workspace</span></ht-table-header>
+                <ht-table-header class="notif-chan" align="center">In App</ht-table-header>
+                <ht-table-header class="notif-chan" align="center">Email</ht-table-header>
+                <ht-table-header class="notif-chan" align="center">Chat</ht-table-header>
+              </ht-table-row>
+            </ht-table-head>
+            <ht-table-body>
+              <ht-table-row>
+                <ht-table-cell>A connection needs a new sign-in</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="ws-reauth-app" label="In App: A connection needs a new sign-in" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="ws-reauth-email" label="Email: A connection needs a new sign-in" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="ws-reauth-chat" label="Chat: A connection needs a new sign-in"></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+              <ht-table-row>
+                <ht-table-cell>Someone joins the workspace</ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="ws-joined-app" label="In App: Someone joins the workspace" checked></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="ws-joined-email" label="Email: Someone joins the workspace"></ht-checkbox></ht-table-cell>
+                <ht-table-cell align="center"><ht-checkbox name="ws-joined-chat" label="Chat: Someone joins the workspace"></ht-checkbox></ht-table-cell>
+              </ht-table-row>
+            </ht-table-body>
+          </ht-table>
+        </div>
+      </div>
+    </ht-card>
+
+    <ht-card>
+      <h2 slot="header">Quiet Hours</h2>
+      <div class="notif-body">
+        <ht-switch name="quiet-on" checked>Hold alerts overnight and send them in the morning</ht-switch>
+        <div class="notif-pair">
+          <ht-select name="quiet-from" label="From" value="20">
+            <ht-option value="20">20:00</ht-option>
+            <ht-option value="21">21:00</ht-option>
+            <ht-option value="22">22:00</ht-option>
+          </ht-select>
+          <ht-select name="quiet-to" label="To" value="08">
+            <ht-option value="06">06:00</ht-option>
+            <ht-option value="07">07:00</ht-option>
+            <ht-option value="08">08:00</ht-option>
+          </ht-select>
+        </div>
+        <ht-radio-group name="quiet-days" label="Days" value="every" orientation="horizontal">
+          <ht-radio value="every">Every Day</ht-radio>
+          <ht-radio value="weekdays">Weekdays</ht-radio>
+          <ht-radio value="weekends">Weekends</ht-radio>
+        </ht-radio-group>
+        <div>
+          <ht-switch name="quiet-urgent" checked>Failures still come through</ht-switch>
+          <p class="notif-note">A failed run alerts you at any hour.</p>
+        </div>
+      </div>
+    </ht-card>
+
+    <ht-card>
+      <h2 slot="header">Daily Digest</h2>
+      <div class="notif-body">
+        <ht-switch name="digest-on" checked>One message with yesterday's runs, failures and open approvals</ht-switch>
+        <div class="notif-pair">
+          <ht-select name="digest-time" label="Send At" value="09">
+            <ht-option value="08">08:00</ht-option>
+            <ht-option value="09">09:00</ht-option>
+            <ht-option value="10">10:00</ht-option>
+          </ht-select>
+          <ht-select name="digest-channel" label="Channel" value="email">
+            <ht-option value="email">Email</ht-option>
+            <ht-option value="chat">Chat</ht-option>
+          </ht-select>
+        </div>
+        <fieldset class="notif-checks" style="margin:0;padding:0;border:0;min-width:0">
+          <legend style="padding:0;margin:0 0 8px;font-weight:500">Include</legend>
+          <ht-checkbox name="digest-totals" checked>Run totals by workflow</ht-checkbox>
+          <ht-checkbox name="digest-failures" checked>Failures and retries</ht-checkbox>
+          <ht-checkbox name="digest-approvals" checked>Open approvals</ht-checkbox>
+          <ht-checkbox name="digest-slow">Runs slower than usual</ht-checkbox>
+        </fieldset>
+        <p class="notif-note">Goes to ada@acme.dev, in the workspace time zone.</p>
+      </div>
+    </ht-card>
+  </form>
+</section>

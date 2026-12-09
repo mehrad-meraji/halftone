@@ -41,3 +41,5 @@ export const Invoice01 = block('invoice-01');
 export const ResetPassword01 = block('reset-password-01');
 export const NewPassword01 = block('new-password-01');
 export const NotFound01 = block('not-found-01');
+export const Notifications01 = block('notifications-01');
+export const Billing01 = block('billing-01');
