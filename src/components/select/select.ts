@@ -188,15 +188,18 @@ export class HtSelect extends LitElement {
       align-items: center;
       height: var(--_h);
       color: var(--ht-text);
-      background: color-mix(in oklch, var(--ht-text) 3%, transparent);
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: var(--ht-radius-md);
-      box-shadow: inset 0 1px 0 0 var(--ht-border-input);
+      box-shadow: var(--ht-shadow-well);
       transition: border 120ms cubic-bezier(0.72, 0, 0.16, 1), box-shadow 120ms cubic-bezier(0.72, 0, 0.16, 1);
     }
-    .control:focus-within { box-shadow: inset 0 1px 0 0 var(--ht-border-input), 0 0 0 2px var(--ht-focus); }
-    .control.invalid { border-color: var(--ht-danger); box-shadow: inset 0 1px 0 0 var(--ht-danger); }
-    .control.invalid:focus-within { box-shadow: inset 0 1px 0 0 var(--ht-danger), 0 0 0 2px var(--ht-danger); }
+    /* Hover strengthens the outline. It only ever gets darker, so the 3:1 contrast cannot drop. */
+    .control:not(.invalid):not(:has(:disabled)):hover:not(:focus-within) { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
+    .control:has(:disabled) { opacity: 0.4; }
+    .control:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
+    .control.invalid { border-color: var(--ht-danger); box-shadow: var(--ht-shadow-well); }
+    .control.invalid:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-danger); }
     .trigger {
       all: unset;
       box-sizing: border-box;

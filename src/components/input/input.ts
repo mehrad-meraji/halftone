@@ -194,7 +194,7 @@ export class HtInput extends LitElement {
       color: var(--ht-text);
     }
     .req { color: var(--ht-accent-text); margin-left: 2px; }
-    /* Sentry's field: faint tint, 1px border, a 1px inset line along the top edge. */
+    /* The field: a sunken well (fill plus --ht-shadow-well) inside a solid 1px outline that keeps 3:1. */
     .control {
       box-sizing: border-box;
       display: flex;
@@ -204,27 +204,28 @@ export class HtInput extends LitElement {
       min-height: var(--ht-input-height, var(--_h));
       padding-inline: var(--ht-input-padding-x, 1rem);
       color: var(--ht-text-subtle);
-      background: color-mix(in oklch, var(--ht-text) 3%, transparent);
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: var(--ht-radius-md);
-      box-shadow: inset 0 1px 0 0 var(--ht-border-input);
+      box-shadow: var(--ht-shadow-well);
       transition: border 120ms cubic-bezier(0.72, 0, 0.16, 1), box-shadow 120ms cubic-bezier(0.72, 0, 0.16, 1);
     }
     /* A fixed size, so the icon does not follow the page's font size. An icon with a size attribute keeps it. */
     ::slotted(ht-icon:not([size])), ::slotted(svg) { flex: none; width: 16px; height: 16px; }
-    .control:focus-within {
-      box-shadow: inset 0 1px 0 0 var(--ht-border-input), 0 0 0 2px var(--ht-focus);
-    }
+    /* Hover strengthens the outline. It only ever gets darker, so the 3:1 contrast cannot drop. */
+    .control:not(.invalid):not(:has(:disabled)):hover:not(:focus-within) { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
+    .control:has(:disabled) { opacity: 0.4; }
+    .control:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
     :host([bare]) .control {
       padding-inline: var(--ht-input-padding-x, 0);
       background: none;
       border-color: transparent;
       box-shadow: none;
     }
-    :host([bare]) .control:focus-within { box-shadow: 0 0 0 2px var(--ht-focus); }
+    :host([bare]) .control:focus-within { box-shadow: 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
     :host([bare]) .control.invalid { box-shadow: none; }
-    .control.invalid { border-color: var(--ht-danger); box-shadow: inset 0 1px 0 0 var(--ht-danger); }
-    .control.invalid:focus-within { box-shadow: inset 0 1px 0 0 var(--ht-danger), 0 0 0 2px var(--ht-danger); }
+    .control.invalid { border-color: var(--ht-danger); box-shadow: var(--ht-shadow-well); }
+    .control.invalid:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-danger); }
     :host([disabled]) .control { cursor: not-allowed; }
     input {
       all: unset;

@@ -18,7 +18,7 @@
   --ht-surface-raised: oklch(1 0 0);
   --ht-border: oklch(0.19 0.01 270 / 0.08);
   --ht-border-strong: oklch(0.19 0.01 270 / 0.16);
-  --ht-border-input: oklch(0.6 0.012 270); /* field outlines: 3:1 against --ht-surface (WCAG 1.4.11) */
+  --ht-border-input: oklch(0.58 0.012 270); /* field outlines: 3:1 against --ht-surface (WCAG 1.4.11) */
 
   --ht-text: oklch(0.191 0.008 270);
   --ht-text-muted: oklch(0.426 0.014 270);
@@ -64,6 +64,8 @@
   --ht-shadow-xs: 0 1px 2px oklch(0.2 0.01 270 / 0.08);
   --ht-shadow-sm: 0 2px 6px oklch(0.2 0.01 270 / 0.1);
   --ht-shadow-md: 0 8px 24px oklch(0.2 0.01 270 / 0.16);
+  /* A recessed field: a soft shadow inside the top edge and a thin light line under the bottom edge. Used by the text fields, on top of --ht-surface-sunken and a solid --ht-border-input outline. */
+  --ht-shadow-well: inset 0 1px 2px oklch(0.19 0.01 270 / 0.12), 0 1px 0 oklch(1 0 0 / 0.85);
 
   --ht-duration: 120ms;
   --ht-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -122,6 +124,7 @@
     --ht-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.4);
     --ht-shadow-sm: 0 2px 6px oklch(0 0 0 / 0.45);
     --ht-shadow-md: 0 8px 24px oklch(0 0 0 / 0.6);
+    --ht-shadow-well: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.05);
     --ht-glass-filter: blur(16px) saturate(1.5);
     --ht-glass-panel-bg: linear-gradient(155deg, color-mix(in oklab, white 16%, transparent) 0%, color-mix(in oklab, white 3%, transparent) 38%, transparent 62%, color-mix(in oklab, white 6%, transparent) 100%), color-mix(in oklab, var(--ht-surface) 76%, transparent);
     --ht-glass-row-bg: linear-gradient(180deg, color-mix(in oklab, white 11%, transparent), color-mix(in oklab, white 2%, transparent)), color-mix(in oklab, var(--ht-surface) 18%, transparent);
@@ -169,6 +172,7 @@
   --ht-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.4);
   --ht-shadow-sm: 0 2px 6px oklch(0 0 0 / 0.45);
   --ht-shadow-md: 0 8px 24px oklch(0 0 0 / 0.6);
+  --ht-shadow-well: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.05);
   --ht-glass-filter: blur(16px) saturate(1.5);
   --ht-glass-panel-bg: linear-gradient(155deg, color-mix(in oklab, white 16%, transparent) 0%, color-mix(in oklab, white 3%, transparent) 38%, transparent 62%, color-mix(in oklab, white 6%, transparent) 100%), color-mix(in oklab, var(--ht-surface) 76%, transparent);
   --ht-glass-row-bg: linear-gradient(180deg, color-mix(in oklab, white 11%, transparent), color-mix(in oklab, white 2%, transparent)), color-mix(in oklab, var(--ht-surface) 18%, transparent);

@@ -603,3 +603,15 @@ Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-g
 - **Contrast limits the gradient.** White label on the accent face keeps 4.5:1 only up to a 4% lift plus 3% hover and an 8% sink (spec said 6% and 8%). The danger fill has less room: 2% lift, 1.5% hover, 6% sink. `scripts/contrast.mjs` checks the lightest and darkest stop of every face.
 - Only measured values were taken from the kit, no code.
 
+## 2026-12-09: Text fields become a well (Mullion kit)
+`ht-input`, `ht-textarea`, `ht-select` and `ht-combobox` change together, because they share one field recipe. Heights (28/32/36/40px), the 6px radius, padding, attributes, slots, parts and events are unchanged. Spec: `docs/specs/2026-12-09-field-shape.md`.
+
+- **Well:** the fill is `--ht-surface-sunken`. New token `--ht-shadow-well` (set per theme) gives a soft shadow inside the top edge and a 1px light line under the bottom edge. Light: `inset 0 1px 2px` ink at 12% and `0 1px 0` white at 85%. Dark: black at 24% and white at 5%.
+- **Outline stays solid.** The kit's well has only a faint edge, which would fail WCAG 1.4.11. `--ht-border-input` keeps 3:1. Light `--ht-border-input` went 0.60 to 0.58 so it also keeps 3:1 on the sunken fill and on the page background (3.27 and 3.14).
+- **Hover:** the outline mixes 30% toward `--ht-text`. It only gets darker.
+- **Focus:** a 2px `--ht-surface` gap, then a 2px `--ht-focus` ring (as `ht-button`). Invalid uses `--ht-danger` for the ring and the outline.
+- **Disabled:** the whole control is at 0.4 opacity (via `:has(:disabled)`, so form-disabled fields too). The message below stays full strength.
+- **`bare`** stays flat, with the new focus ring.
+- **Combobox chips** are now raised faces (`--ht-surface-raised`, small drop shadow) because a sunken chip would vanish in a sunken field.
+- Only measured values were taken from the kit, no code.
+

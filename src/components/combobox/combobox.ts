@@ -167,7 +167,7 @@ export class HtCombobox extends LitElement {
     }
     .req { color: var(--ht-accent-text); margin-left: 2px; }
 
-    /* The field is ht-input's: faint tint, 1px input border, a 1px inset line along the top, 2px focus ring. */
+    /* The field is ht-input's: a sunken well inside a solid 1px outline, then a 2px gap and a 2px focus ring. */
     .control {
       box-sizing: border-box;
       display: flex;
@@ -176,10 +176,10 @@ export class HtCombobox extends LitElement {
       height: var(--_h);
       padding-inline: 1rem;
       color: var(--ht-text-subtle);
-      background: color-mix(in oklch, var(--ht-text) 3%, transparent);
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: var(--ht-radius-md);
-      box-shadow: inset 0 1px 0 0 var(--ht-border-input);
+      box-shadow: var(--ht-shadow-well);
       transition: border 120ms cubic-bezier(0.72, 0, 0.16, 1), box-shadow 120ms cubic-bezier(0.72, 0, 0.16, 1);
     }
     /* Chips sit close to the edge; the text keeps a little air next to them. */
@@ -187,13 +187,13 @@ export class HtCombobox extends LitElement {
     .control.has-suffix { padding-inline-end: 4px; }
     .control.has-prefix input { padding-inline-start: 4px; }
     .control.has-suffix input { padding-inline-end: 4px; }
-    .control:focus-within {
-      box-shadow: inset 0 1px 0 0 var(--ht-border-input), 0 0 0 2px var(--ht-focus);
-    }
+    /* Hover strengthens the outline. It only ever gets darker, so the 3:1 contrast cannot drop. */
+    .control:not(.invalid):not(:has(:disabled)):hover:not(:focus-within) { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
+    .control:has(:disabled) { opacity: 0.4; }
+    .control:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
     :host([disabled]) .control { cursor: not-allowed; }
-    :host([disabled]) ::slotted(*) { opacity: 0.6; }
 
-    /* Inset chip: sunken fill, hairline border, small radius, a faint inner shadow. */
+    /* Chip: a raised face on the sunken field, hairline border, small radius, a small drop shadow. */
     ::slotted([slot='prefix']),
     ::slotted([slot='suffix']) {
       box-sizing: border-box;
@@ -206,10 +206,10 @@ export class HtCombobox extends LitElement {
       padding: 0 7px;
       font: 500 0.75rem/1 var(--ht-font-ui);
       color: var(--ht-text-muted);
-      background: var(--ht-surface-sunken);
+      background: var(--ht-surface-raised);
       border: 1px solid var(--ht-border);
       border-radius: var(--ht-radius-sm);
-      box-shadow: inset 0 1px 1px color-mix(in oklab, var(--ht-text) 6%, transparent);
+      box-shadow: 0 1px 2px color-mix(in oklab, black 12%, transparent);
       white-space: nowrap;
       appearance: none;
     }

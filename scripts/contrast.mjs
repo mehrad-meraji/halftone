@@ -12,7 +12,7 @@ const ratio=(a,b)=>{const A=lum(oklch(a)),B=lum(oklch(b));const[x,y]=A>B?[A,B]:[
 const mix=(a,p,b)=>{const lab=([L,C,h])=>[L,C*Math.cos(h*Math.PI/180),C*Math.sin(h*Math.PI/180)];
  const A=lab(a),B=lab(b),[L,x,y]=A.map((v,i)=>v*p+B[i]*(1-p));return [L,Math.hypot(x,y),Math.atan2(y,x)*180/Math.PI]};
 const T={
- light:{bg:[0.896,0.006,270],surface:[0.982,0.002,270],raised:[1,0,0],muted:[0.936,0.005,270],sunken:[0.909,0.006,270],text:[0.191,0.008,270],tmuted:[0.426,0.014,270],tsub:[0.47,0.014,270],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.378,0.145,292],accentSoft:[0.94,0.034,297],danger:[0.56,0.153,25],dangerInk:[0.99,0,355],dangerText:[0.45,0.145,23],dangerSoft:[0.95,0.025,20],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.797,0.014,283],borderInput:[0.6,0.012,270],inverse:[0.26,0.013,273],inverseInk:[0.97,0.003,278]},
+ light:{bg:[0.896,0.006,270],surface:[0.982,0.002,270],raised:[1,0,0],muted:[0.936,0.005,270],sunken:[0.909,0.006,270],text:[0.191,0.008,270],tmuted:[0.426,0.014,270],tsub:[0.47,0.014,270],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.378,0.145,292],accentSoft:[0.94,0.034,297],danger:[0.56,0.153,25],dangerInk:[0.99,0,355],dangerText:[0.45,0.145,23],dangerSoft:[0.95,0.025,20],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.797,0.014,283],borderInput:[0.58,0.012,270],inverse:[0.26,0.013,273],inverseInk:[0.97,0.003,278]},
  dark:{bg:[0.168,0.005,270],surface:[0.252,0.008,270],raised:[0.304,0.01,270],muted:[0.28,0.009,270],sunken:[0.177,0.005,270],text:[0.964,0.004,270],tmuted:[0.82,0.012,270],tsub:[0.74,0.014,270],accent:[0.54,0.212,300],accentInk:[0.99,0,0],accentText:[0.89,0.111,300],accentSoft:[0.28,0.068,297],danger:[0.65,0.162,25],dangerInk:[0.18,0.025,25],dangerText:[0.78,0.119,25],dangerSoft:[0.27,0.06,25],success:[0.55,0.111,160],warning:[0.7,0.111,75],info:[0.55,0.085,235],border:[0.4,0.024,273],borderInput:[0.56,0.012,270],inverse:[0.94,0.006,278],inverseInk:[0.2,0.016,278]}};
 // ht-code syntax colours, keep in step with --ht-code-* in tokens.css. Checked on the code background (sunken).
 const CODE={
@@ -56,6 +56,15 @@ for(const th of ['light','dark']){const t=T[th];
  add('button quiet hover (text on bg)',t.text,t.bg);
  add('nav-item / tab text on bg',t.text,t.bg);
  add('placeholder subtle on surface',t.tsub,t.surface);
+ // Text fields sit in a sunken well (ht-input, ht-textarea, ht-select, ht-combobox).
+ add('placeholder subtle on sunken field',t.tsub,t.sunken);
+ add('field text-muted on sunken',t.tmuted,t.sunken);
+ add('field outline vs sunken fill (non-text)',t.borderInput,t.sunken,3);
+ const hovB=mix(t.text,.30,t.borderInput);
+ add('field outline vs page bg (non-text)',t.borderInput,t.bg,3);
+ add('field outline hovered vs surface (non-text)',hovB,t.surface,3);
+ add('field outline hovered vs sunken fill (non-text)',hovB,t.sunken,3);
+ add('combobox chip text on raised',t.tmuted,t.raised);
  add('input text on sunken-ish bg',t.text,t.sunken);
  add('accent-text on accent-soft',t.accentText,t.accentSoft);
  add('danger-text on danger-soft',t.dangerText,t.dangerSoft);
