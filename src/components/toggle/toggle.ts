@@ -89,14 +89,13 @@ export class HtToggle extends LitElement {
     }
     :host([size='sm']) { --_h: 1.5rem; --_px: 0.375rem; --_fs: 0.75rem; }
     :host([size='lg']) { --_h: 2rem; --_px: 0.625rem; }
-    :host([disabled]) { opacity: 0.55; }
+    :host([disabled]) { opacity: 0.4; }
     .btn {
       all: unset;
       box-sizing: border-box;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       height: var(--_h);
       min-width: var(--_h);
       padding-inline: var(--_px);
@@ -110,23 +109,59 @@ export class HtToggle extends LitElement {
       border-radius: var(--ht-radius-md);
       transition: background-color var(--ht-duration) var(--ht-ease), border-color var(--ht-duration) var(--ht-ease), color var(--ht-duration) var(--ht-ease);
     }
-    :host([variant='outline']) .btn { border-color: var(--ht-border-input); }
-    .btn:hover { background: color-mix(in oklab, var(--ht-text) 7.5%, transparent); }
-    /* Pressed: fill plus a full-strength border, so the state does not rely on colour alone. */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 120ms var(--ht-ease);
+    }
+    .btn:hover:not(:disabled) { background: color-mix(in oklab, var(--ht-text) 7.5%, transparent); }
+    /* outline: the button's default face (gradient, top highlight, hairline edge, soft drop). */
+    :host([variant='outline']) .btn {
+      --_top: var(--ht-surface-raised);
+      --_bottom: color-mix(in oklab, var(--ht-surface-raised), black 6%);
+      background: linear-gradient(var(--_top), var(--_bottom));
+      box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent),
+        0 0 0 1px color-mix(in oklab, var(--ht-text) 10%, transparent),
+        0 8px 12px -10px color-mix(in oklab, black 30%, transparent);
+    }
+    :host([variant='outline']:not([pressed])) .btn:hover:not(:disabled) {
+      background: linear-gradient(
+        color-mix(in oklab, var(--_top), var(--ht-text) 4%),
+        color-mix(in oklab, var(--_bottom), var(--ht-text) 4%)
+      );
+    }
+    /* Pressed: a button that stays down. Accent fill, sunk in, label 1px down, and a full-strength border, so the state does not rely on colour alone. */
     :host([pressed]) .btn,
     :host([pressed]) .btn:hover {
       color: var(--ht-accent-text);
       background: var(--ht-accent-soft);
       border-color: var(--ht-accent-text);
+      box-shadow: inset 0 2px 4px 0 color-mix(in oklab, black 14%, transparent);
     }
-    .btn:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 1px; }
-    .btn:disabled { cursor: not-allowed; background: transparent; }
+    :host([pressed]) .label { transform: translateY(1px); }
+    /* Focus: a 2px gap in the surface colour, then a 2px ring, as ht-button. */
+    .btn:focus-visible { box-shadow: 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
+    :host([variant='outline']) .btn:focus-visible {
+      box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent),
+        0 0 0 1px color-mix(in oklab, var(--ht-text) 10%, transparent),
+        0 8px 12px -10px color-mix(in oklab, black 30%, transparent),
+        0 0 0 2px var(--ht-surface),
+        0 0 0 4px var(--ht-focus);
+    }
+    :host([pressed]) .btn:focus-visible {
+      box-shadow: inset 0 2px 4px 0 color-mix(in oklab, black 14%, transparent), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus);
+    }
+    .btn:disabled { cursor: not-allowed; }
     ::slotted([slot='prefix']) { flex: none; }
     /* Icons get the 16px box. Anything else (a status dot, an avatar) keeps its own size. */
     ::slotted(ht-icon[slot='prefix']),
     ::slotted(svg[slot='prefix']) { width: 16px; height: 16px; }
     @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
+      .btn, .label { transition: none; }
     }
   `;
 
@@ -166,8 +201,7 @@ export class HtToggle extends LitElement {
         aria-label=${ifDefined(this.label || undefined)}
         ?disabled=${this.disabled || this._formDisabled}
       >
-        <slot name="prefix"></slot>
-        <slot></slot>
+        <span class="label"><slot name="prefix"></slot><slot></slot></span>
       </button>
     `;
   }

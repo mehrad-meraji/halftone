@@ -77,7 +77,7 @@ export class HtPrompt extends LitElement {
 
   static styles = css`
     :host { display: block; }
-    :host([disabled]) { opacity: 0.55; }
+    :host([disabled]) { opacity: 0.4; }
     .box {
       box-sizing: border-box;
       display: flex;
@@ -87,18 +87,17 @@ export class HtPrompt extends LitElement {
       min-height: 40px;
       padding: 4px;
       color: var(--ht-text);
-      background: var(--ht-surface);
+      /* The field well, as ht-input: a sunken fill inside a solid 3:1 outline. */
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: var(--ht-radius-lg);
-      box-shadow: 0 0 0 0 transparent;
+      box-shadow: var(--ht-shadow-well);
       cursor: text;
       transition: box-shadow 0.1s ease-in-out, border-color 0.1s ease-in-out;
     }
-    .box:hover { border-color: var(--ht-text-muted); }
-    .box:focus-within {
-      border-color: var(--ht-text-muted);
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ht-text) 7.5%, transparent);
-    }
+    :host(:not([disabled])) .box:hover:not(:focus-within) { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
+    /* Focus: a 2px gap in the surface colour, then a 2px ring. */
+    .box:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
     :host([disabled]) .box { cursor: not-allowed; }
     .field { position: relative; flex: 1; min-width: 0; display: flex; }
     textarea {

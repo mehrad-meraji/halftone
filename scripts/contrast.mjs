@@ -103,6 +103,21 @@ for(const th of ['light','dark']){const t=T[th];
  add('switch on track vs page bg (non-text)',t.accent,t.bg,3);
  add('switch knob vs on track (non-text)',t.bg,t.accent,3);
  add('switch tick on knob (non-text)',t.accentText,t.bg,3);
+// Prompt, emoji search and toggle (docs/specs/2026-12-10-toggle-prompt-shape.md).
+ add('prompt text (text) on sunken fill',t.text,t.sunken);
+ add('prompt placeholder (text-muted) on sunken fill',t.tmuted,t.sunken);
+ add('prompt hint (text-subtle) on sunken fill',t.tsub,t.sunken);
+ add('prompt outline vs sunken fill (non-text)',t.borderInput,t.sunken,3);
+ add('prompt outline vs page bg (non-text)',t.borderInput,t.bg,3);
+ add('prompt outline hovered vs sunken fill (non-text)',mix(t.text,.30,t.borderInput),t.sunken,3);
+ add('emoji search icon and placeholder (text-subtle) on sunken fill',t.tsub,t.sunken);
+ add('emoji search text (text) on sunken fill',t.text,t.sunken);
+ const togBottom=mix([0,0,0],.06,t.raised);
+ add('outline toggle label (text) on face bottom',t.text,togBottom);
+ add('outline toggle label hover (text) on face bottom nudged 4% toward text',t.text,mix(t.text,.04,togBottom));
+ const pressedDeep=mix([0,0,0],.14,t.accentSoft);
+ add('pressed toggle label (accent-text) on accent-soft',t.accentText,t.accentSoft);
+ add('pressed toggle label (accent-text) on accent-soft under the inset shadow (14% black)',t.accentText,pressedDeep);
 // Checkbox, radio and switch share the field well: sunken socket, --ht-border-input outline.
  add('checkbox/radio outline vs sunken socket (non-text)',t.borderInput,t.sunken,3);
  add('checkbox/radio outline vs page bg (non-text)',t.borderInput,t.bg,3);

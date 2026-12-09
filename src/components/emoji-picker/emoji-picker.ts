@@ -526,13 +526,15 @@ export class HtEmojiPicker extends LitElement {
       height: 2rem;
       padding-inline: 10px;
       color: var(--ht-text-subtle);
-      background: color-mix(in oklab, var(--ht-text) 3%, transparent);
+      /* The field well, as ht-input. */
+      background: var(--ht-surface-sunken);
       border: 1px solid var(--ht-border-input);
       border-radius: var(--ht-radius-md);
-      box-shadow: inset 0 1px 0 0 var(--ht-border-input);
-      transition: box-shadow var(--ht-duration) var(--ht-ease);
+      box-shadow: var(--ht-shadow-well);
+      transition: box-shadow var(--ht-duration) var(--ht-ease), border-color var(--ht-duration) var(--ht-ease);
     }
-    .search:focus-within { box-shadow: inset 0 1px 0 0 var(--ht-border-input), 0 0 0 2px var(--ht-focus); }
+    .search:hover:not(:focus-within) { border-color: color-mix(in oklab, var(--ht-border-input), var(--ht-text) 30%); }
+    .search:focus-within { box-shadow: var(--ht-shadow-well), 0 0 0 2px var(--ht-surface), 0 0 0 4px var(--ht-focus); }
     .search svg { flex: none; }
     input {
       all: unset;
