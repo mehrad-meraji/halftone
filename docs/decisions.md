@@ -571,3 +571,21 @@ Source: `2026-10-28-halftone-gaps.md` in Taskscape, section 3 (fields and displa
 
 ## 2026-11-16: Small checkbox key fills its socket
 At `sm` (16px) the checked key no longer sits 1px inside the outline; it fills the socket up to the border. At that size the 1px gap read as a second outline rather than depth. `md` and `lg` keep the 1px inset. The key radius stays concentric with the socket (outer radius minus the border and the inset), set by a `--_key-inset` variable per size.
+
+## 2026-12-09: Neutrals follow the Mullion kit
+Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-grey (hue 270, chroma under 0.015), using DIXI's Mullion kit as the reference for depth. Token names are unchanged. Spec: `docs/specs/2026-12-09-colour-refresh.md`. Only measured values were taken from the kit, no code.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--ht-bg` | 0.896 (was 0.955) | 0.168 |
+| `--ht-surface` | 0.982 (was 0.995) | 0.252 (was 0.20) |
+| `--ht-surface-muted` | 0.936 (was 0.965) | 0.28 (was 0.23) |
+| `--ht-surface-sunken` | 0.909 (was 0.94) | 0.177 (was 0.14) |
+| `--ht-surface-raised` | 1.0 | 0.304 (was 0.26) |
+
+- **Borders are translucent.** `--ht-border` is 8% and `--ht-border-strong` 16% of the text colour (black ink in light, white in dark), so they read on every surface step. `--ht-border-input` stays solid, because it must keep 3:1.
+- **Shadows lose the violet tint.**
+- **Forced by contrast checks:** light `--ht-text-subtle` 0.50 to 0.47 and `--ht-code-number` 0.52 to 0.50 (header eyebrow on a dot, code on the darker sunken). Dark `--ht-text-subtle` 0.68 to 0.74 and `--ht-text-muted` 0.74 to 0.82 (eyebrow on a dot over the lighter muted surface).
+- **`ht-switch` knob** now uses `--ht-bg`, not `--ht-surface`. On the lighter dark surface the knob fell to 2.83:1 against the accent track.
+- **Unchanged:** accent family, status colours, inverse, glass and dot-screen formulas. Shapes (radii, wells, rims, gradients) are phase two, one component at a time.
+

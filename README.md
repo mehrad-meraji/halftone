@@ -1,6 +1,6 @@
 # Halftone
 
-Web components built with [Lit](https://lit.dev), styled between Sentinel and Taskscape: cool violet-tinted neutrals, a deep violet accent, sharp corners, display + mono type, one faint halftone dot screen on headers. Works in any framework or none. Human and agent friendly.
+Web components built with [Lit](https://lit.dev), styled between Sentinel and Taskscape: cool grey neutrals, a deep violet accent, sharp corners, display + mono type, one faint halftone dot screen on headers. Works in any framework or none. Human and agent friendly.
 
 Package: `@_mehrad/halftone` · Tag prefix: `ht-` · Docs: [mehrad-meraji.github.io/halftone](https://mehrad-meraji.github.io/halftone/) (the docs site, in `site/`) and [Storybook](https://mehrad-meraji.github.io/halftone/storybook/) (`npm run dev` locally) · API for tools: `custom-elements.json`, `llms.txt` · Licence: MIT
 

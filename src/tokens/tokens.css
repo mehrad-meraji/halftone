@@ -2,7 +2,7 @@
  * Halftone design tokens.
  *
  * Taskscape's vocabulary and restraint (1px borders, three text tiers, small shadows),
- * Sentinel's mood (mauve-tinted neutrals, pink accent, sharp corners, display + mono type).
+ * Sentinel's mood (pink accent, sharp corners, display + mono type).
  * Override any token on :root or a wrapper element to theme. `data-theme="dark"|"light"` works on any element, so themes can be nested. Fonts are NOT loaded by the
  * library; load them yourself (see README) or the system fallbacks are used.
  */
@@ -10,19 +10,19 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  --ht-bg: oklch(0.955 0.006 283);
-  --ht-surface: oklch(0.995 0.003 283);
-  --ht-surface-muted: oklch(0.965 0.005 283);
-  --ht-surface-sunken: oklch(0.94 0.008 283);
+  --ht-bg: oklch(0.896 0.006 270);
+  --ht-surface: oklch(0.982 0.002 270);
+  --ht-surface-muted: oklch(0.936 0.005 270);
+  --ht-surface-sunken: oklch(0.909 0.006 270);
   /* A face that sits on a surface, such as a default button. The same as --ht-surface in light mode, a step lighter in dark mode so it does not vanish into the card. */
-  --ht-surface-raised: oklch(0.995 0.003 283);
-  --ht-border: oklch(0.897 0.009 283);
-  --ht-border-strong: oklch(0.797 0.014 283);
-  --ht-border-input: oklch(0.64 0.018 283); /* field outlines: 3:1 against --ht-surface (WCAG 1.4.11) */
+  --ht-surface-raised: oklch(1 0 0);
+  --ht-border: oklch(0.19 0.01 270 / 0.08);
+  --ht-border-strong: oklch(0.19 0.01 270 / 0.16);
+  --ht-border-input: oklch(0.6 0.012 270); /* field outlines: 3:1 against --ht-surface (WCAG 1.4.11) */
 
-  --ht-text: oklch(0.2 0.018 278);
-  --ht-text-muted: oklch(0.45 0.018 278);
-  --ht-text-subtle: oklch(0.5 0.018 278);
+  --ht-text: oklch(0.191 0.008 270);
+  --ht-text-muted: oklch(0.426 0.014 270);
+  --ht-text-subtle: oklch(0.47 0.014 270);
 
   --ht-accent: oklch(0.54 0.212 300);
   --ht-accent-hover: oklch(0.48 0.221 300);
@@ -45,7 +45,7 @@
   /* Syntax colours for ht-code. Each keeps 4.5:1 on --ht-surface-sunken, checked by scripts/contrast.mjs. */
   --ht-code-keyword: oklch(0.48 0.2 300);
   --ht-code-string: oklch(0.48 0.13 150);
-  --ht-code-number: oklch(0.52 0.14 55);
+  --ht-code-number: oklch(0.5 0.14 55);
   --ht-code-comment: oklch(0.5 0.02 278);
   --ht-code-function: oklch(0.5 0.14 250);
   --ht-code-property: oklch(0.48 0.1 200);
@@ -61,9 +61,9 @@
   --ht-radius-md: 6px;
   --ht-radius-lg: 10px;
 
-  --ht-shadow-xs: 0 1px 2px oklch(0.2 0.02 300 / 0.08);
-  --ht-shadow-sm: 0 2px 6px oklch(0.2 0.02 300 / 0.1);
-  --ht-shadow-md: 0 8px 24px oklch(0.2 0.02 300 / 0.16);
+  --ht-shadow-xs: 0 1px 2px oklch(0.2 0.01 270 / 0.08);
+  --ht-shadow-sm: 0 2px 6px oklch(0.2 0.01 270 / 0.1);
+  --ht-shadow-md: 0 8px 24px oklch(0.2 0.01 270 / 0.16);
 
   --ht-duration: 120ms;
   --ht-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -90,17 +90,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --ht-bg: oklch(0.16 0.016 273);
-    --ht-surface: oklch(0.2 0.016 273);
-    --ht-surface-muted: oklch(0.23 0.018 273);
-    --ht-surface-sunken: oklch(0.14 0.015 273);
-    --ht-surface-raised: oklch(0.26 0.018 273);
-    --ht-border: oklch(0.3 0.02 273);
-    --ht-border-strong: oklch(0.4 0.024 273);
-    --ht-border-input: oklch(0.52 0.024 273);
-    --ht-text: oklch(0.94 0.006 278);
-    --ht-text-muted: oklch(0.74 0.012 278);
-    --ht-text-subtle: oklch(0.68 0.016 278);
+    --ht-bg: oklch(0.168 0.005 270);
+    --ht-surface: oklch(0.252 0.008 270);
+    --ht-surface-muted: oklch(0.28 0.009 270);
+    --ht-surface-sunken: oklch(0.177 0.005 270);
+    --ht-surface-raised: oklch(0.304 0.01 270);
+    --ht-border: oklch(1 0 0 / 0.08);
+    --ht-border-strong: oklch(1 0 0 / 0.16);
+    --ht-border-input: oklch(0.56 0.012 270);
+    --ht-text: oklch(0.964 0.004 270);
+    --ht-text-muted: oklch(0.82 0.012 270);
+    --ht-text-subtle: oklch(0.74 0.014 270);
     --ht-accent-hover: oklch(0.6 0.196 300);
     --ht-accent-soft: oklch(0.28 0.068 297);
     --ht-accent-text: oklch(0.89 0.111 300);
@@ -137,17 +137,17 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --ht-bg: oklch(0.16 0.016 273);
-  --ht-surface: oklch(0.2 0.016 273);
-  --ht-surface-muted: oklch(0.23 0.018 273);
-  --ht-surface-sunken: oklch(0.14 0.015 273);
-  --ht-surface-raised: oklch(0.26 0.018 273);
-  --ht-border: oklch(0.3 0.02 273);
-  --ht-border-strong: oklch(0.4 0.024 273);
-  --ht-border-input: oklch(0.52 0.024 273);
-  --ht-text: oklch(0.94 0.006 278);
-  --ht-text-muted: oklch(0.74 0.012 278);
-  --ht-text-subtle: oklch(0.68 0.016 278);
+  --ht-bg: oklch(0.168 0.005 270);
+  --ht-surface: oklch(0.252 0.008 270);
+  --ht-surface-muted: oklch(0.28 0.009 270);
+  --ht-surface-sunken: oklch(0.177 0.005 270);
+  --ht-surface-raised: oklch(0.304 0.01 270);
+  --ht-border: oklch(1 0 0 / 0.08);
+  --ht-border-strong: oklch(1 0 0 / 0.16);
+  --ht-border-input: oklch(0.56 0.012 270);
+  --ht-text: oklch(0.964 0.004 270);
+  --ht-text-muted: oklch(0.82 0.012 270);
+  --ht-text-subtle: oklch(0.74 0.014 270);
   --ht-accent-hover: oklch(0.6 0.196 300);
   --ht-accent-soft: oklch(0.28 0.068 297);
   --ht-accent-text: oklch(0.89 0.111 300);

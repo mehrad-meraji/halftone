@@ -117,7 +117,7 @@ export class HtSwitch extends LitElement {
       display: grid;
       place-items: center;
       color: var(--ht-text-muted);
-      background: var(--ht-surface);
+      background: var(--ht-bg);
       border: 1px solid var(--ht-border-strong);
       border-radius: 5px;
       transform: translate(0, -1px);
