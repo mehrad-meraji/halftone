@@ -13,9 +13,9 @@ const statsFile = join(site, 'src/generated/stats.json');
 
 /** Shown as a sidebar badge. Edit when a component is new or has changed. */
 const STATUS = {
-  checkbox: { text: 'Updated', variant: 'note' },
-  radio: { text: 'Updated', variant: 'note' },
-  switch: { text: 'Updated', variant: 'note' },
+  toggle: { text: 'Updated', variant: 'note' },
+  prompt: { text: 'Updated', variant: 'note' },
+  'emoji-picker': { text: 'Updated', variant: 'note' },
 };
 
 const manifest = JSON.parse(readFileSync(join(repo, 'custom-elements.json'), 'utf8'));

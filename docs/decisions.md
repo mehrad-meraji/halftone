@@ -644,3 +644,12 @@ The kit's selection controls are flat (a raised box, a solid accent box, a pill 
 - **Unchanged:** the glossy key, squircle corners, checked outline tint, focus gap-and-ring, sizes, motion, group layouts and the API. The switch knob keeps `--ht-bg` so it holds 3:1 against the accent track in both themes; a raised-face knob would fail that in dark mode.
 - **Known gap, not fixed here:** the off switch rail has no outline, so against WCAG 1.4.11 it relies on the knob's border and icon. A row in `scripts/contrast.mjs` records it as informational.
 
+## 2026-12-10: Toggle joins the button family; prompt and emoji search join the fields (Mullion kit)
+The kit has no prompt box and no toggle button. The prompt and the emoji picker's search box are text-entry boxes, so they take the field well. The toggle takes the button's face. Spec: `docs/specs/2026-12-10-toggle-prompt-shape.md`.
+
+- **Prompt and emoji search:** `--ht-surface-sunken` and `--ht-shadow-well` inside the solid `--ht-border-input` outline. Hover moves the outline 30% toward `--ht-text`. Focus is a 2px gap in `--ht-surface` plus a 2px `--ht-focus` ring; the old soft neutral halo on the prompt and the plain ring on the search box are gone. The prompt's disabled opacity is 0.4 (was 0.55).
+- **Toggle, outline:** unpressed it is the button's default face (gradient from `--ht-surface-raised` to 6% toward black, top highlight, hairline edge, soft drop), with a 4% nudge toward `--ht-text` on hover. It replaces the transparent fill and `--ht-border-input` border.
+- **Toggle, pressed (both variants):** `--ht-accent-soft` fill, full-strength `--ht-accent-text` border (so the state is not colour alone), `inset 0 2px 4px` at 14% black, label and prefix 1px down. This needed a `.label` wrapper around the two slots inside the shadow DOM; `part="base"`, slots and API are unchanged.
+- **Toggle, focus and disabled:** focus is the button's gap-and-ring (was a 2px outline); disabled opacity 0.4 (was 0.55). A disabled toggle gets no hover fill.
+- **Not touched:** `ht-number` (a rolling-digit display, not a field), radii, sizes, and the prompt's auto-grow, `ht-submit` and placeholder hint.
+
