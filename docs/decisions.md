@@ -671,3 +671,12 @@ Trialled in Storybook against Badeen Display, Sniglet Extra Bold, Junicode and B
 - **Only short text.** Card titles, dialog titles, headings inside sections and body text stay on Chakra Petch.
 - **Not bundled.** As with the other faces, the package does not ship the font. The docs site and Storybook host the two web files with the licence (`site/public/fonts/`), and the Typography page shows how to load them. The licence is the SIL Open Font License 1.1; the files are used unmodified.
 
+## 2026-12-10: Synonym for the UI font
+Trialled Synonym and Ranade (both Fontshare) against Geist, for body text and for big numbers. Ranade is wider and softer: text wraps sooner and layouts shift. Synonym is a neutral sans with almost the same width as Geist, so nothing moves.
+
+- **`--ht-font-ui` is now Synonym** (was Geist), weights 400 to 700 as before, with the same system fallbacks.
+- **Big numbers stay on Ostrich Sans Bold.** Synonym numbers were easier to scan, but they lost the link to the Ostrich titles.
+- **Loaded from Fontshare's CDN, not hosted.** The ITF Free Font License allows free commercial use but not redistribution of the files, so unlike Ostrich Sans the docs site does not host Synonym. Storybook, the docs site and the block preview pages link `api.fontshare.com`; the Typography page and the install guide show the same link. The package still does not bundle any font.
+- **Not changed:** Chakra Petch for headings, IBM Plex Mono for code and eyebrows.
+- **The docs site follows the same fonts.** Synonym is the site's body font through `--ht-font-ui`, and each page's `h1` uses Ostrich Sans in capitals (`site/src/styles/theme.css`, up to 56px). Other headings stay on Chakra Petch.
+
