@@ -653,3 +653,12 @@ The kit has no prompt box and no toggle button. The prompt and the emoji picker'
 - **Toggle, focus and disabled:** focus is the button's gap-and-ring (was a 2px outline); disabled opacity 0.4 (was 0.55). A disabled toggle gets no hover fill.
 - **Not touched:** `ht-number` (a rolling-digit display, not a field), radii, sizes, and the prompt's auto-grow, `ht-submit` and placeholder hint.
 
+## 2026-12-10: Notifications and billing blocks (Mullion kit)
+The kit has settings sub-pages for notifications and billing. Halftone's `settings-01` has only a short notifications section, and `invoice-01` shows one invoice, not the account's billing. Two blocks fill that gap: `notifications-01` and `billing-01`. Spec: `docs/specs/2026-12-10-settings-pages-blocks.md`. No new components or tokens, and no kit copy or data.
+
+- **Matrix as tables of checkboxes:** one `ht-table` per group of events, with a column per channel. Chosen over a channel select per row because it scans well and adds a channel by adding a column. Each checkbox has its own `label` ("Email: A run fails"), because the visible text is the row. An alert that cannot be turned off is `checked disabled`, never hidden.
+- **Usage uses `ht-progress`, not `ht-meter`:** each limit is one amount out of a limit, which is what `ht-progress` is for. `ht-meter` is for a bar made of several parts. Every bar has a text line under it with the real numbers; 90% or more adds `tone="warning"` and the words "Almost full".
+- **No payment form:** the Payment Method card shows the brand, last four digits and expiry, with an Update button. The notes say to use the payment provider's hosted form. Cancel Plan is a quiet button; the danger styling lives in the confirmation `ht-alert-dialog`.
+- **Phone width:** the matrix keeps three narrow channel columns and lets the event text wrap. The invoices table drops its Date column, the same way `list-01` drops its wide columns.
+- **Not in the blocks:** the settings sub-navigation (General, Notifications, Members, Billing). The notes say to put the pages in `app-shell-01`.
+

@@ -38,3 +38,5 @@ export const SetupSteps01 = block('setup-steps-01');
 export const Status01 = block('status-01');
 export const LogViewer01 = block('log-viewer-01');
 export const Invoice01 = block('invoice-01');
+export const Notifications01 = block('notifications-01');
+export const Billing01 = block('billing-01');
