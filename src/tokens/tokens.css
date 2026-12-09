@@ -64,6 +64,11 @@
   --ht-shadow-xs: 0 1px 2px oklch(0.2 0.01 270 / 0.08);
   --ht-shadow-sm: 0 2px 6px oklch(0.2 0.01 270 / 0.1);
   --ht-shadow-md: 0 8px 24px oklch(0.2 0.01 270 / 0.16);
+  /* Floating panels (menu, popover, select, dialog, toast): a top highlight, a tight contact shadow and a long soft drop pulled in at the sides. */
+  --ht-shadow-float: inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent), 0 1px 2px oklch(0.19 0.01 270 / 0.1), 0 16px 32px -14px oklch(0.19 0.01 270 / 0.45);
+  --ht-shadow-modal: inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent), 0 1px 2px oklch(0.19 0.01 270 / 0.1), 0 32px 64px -24px oklch(0.19 0.01 270 / 0.45);
+  /* The face of a floating panel: raised, fading 4% toward black. */
+  --ht-surface-float: linear-gradient(var(--ht-surface-raised), color-mix(in oklab, var(--ht-surface-raised), black 4%));
   /* A recessed field: a soft shadow inside the top edge and a thin light line under the bottom edge. Used by the text fields, on top of --ht-surface-sunken and a solid --ht-border-input outline. */
   --ht-shadow-well: inset 0 1px 2px oklch(0.19 0.01 270 / 0.12), 0 1px 0 oklch(1 0 0 / 0.85);
 
@@ -124,6 +129,9 @@
     --ht-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.4);
     --ht-shadow-sm: 0 2px 6px oklch(0 0 0 / 0.45);
     --ht-shadow-md: 0 8px 24px oklch(0 0 0 / 0.6);
+    --ht-shadow-float: inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent), 0 1px 2px oklch(0 0 0 / 0.4), 0 16px 32px -14px oklch(0 0 0 / 0.6);
+    --ht-shadow-modal: inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent), 0 1px 2px oklch(0 0 0 / 0.4), 0 32px 64px -24px oklch(0 0 0 / 0.6);
+    --ht-surface-float: linear-gradient(var(--ht-surface-raised), color-mix(in oklab, var(--ht-surface-raised), black 4%));
     --ht-shadow-well: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.05);
     --ht-glass-filter: blur(16px) saturate(1.5);
     --ht-glass-panel-bg: linear-gradient(155deg, color-mix(in oklab, white 16%, transparent) 0%, color-mix(in oklab, white 3%, transparent) 38%, transparent 62%, color-mix(in oklab, white 6%, transparent) 100%), color-mix(in oklab, var(--ht-surface) 76%, transparent);
@@ -172,6 +180,9 @@
   --ht-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.4);
   --ht-shadow-sm: 0 2px 6px oklch(0 0 0 / 0.45);
   --ht-shadow-md: 0 8px 24px oklch(0 0 0 / 0.6);
+  --ht-shadow-float: inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent), 0 1px 2px oklch(0 0 0 / 0.4), 0 16px 32px -14px oklch(0 0 0 / 0.6);
+  --ht-shadow-modal: inset 0 1px 0 0 color-mix(in oklab, white 10%, transparent), 0 1px 2px oklch(0 0 0 / 0.4), 0 32px 64px -24px oklch(0 0 0 / 0.6);
+  --ht-surface-float: linear-gradient(var(--ht-surface-raised), color-mix(in oklab, var(--ht-surface-raised), black 4%));
   --ht-shadow-well: inset 0 1px 2px oklch(0 0 0 / 0.24), 0 1px 0 oklch(1 0 0 / 0.05);
   --ht-glass-filter: blur(16px) saturate(1.5);
   --ht-glass-panel-bg: linear-gradient(155deg, color-mix(in oklab, white 16%, transparent) 0%, color-mix(in oklab, white 3%, transparent) 38%, transparent 62%, color-mix(in oklab, white 6%, transparent) 100%), color-mix(in oklab, var(--ht-surface) 76%, transparent);

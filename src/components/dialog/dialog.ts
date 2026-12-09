@@ -67,12 +67,12 @@ export class HtDialog extends LitElement {
       padding: 0;
       overflow: hidden;
       color: var(--ht-text);
-      background: var(--ht-surface);
+      background: var(--ht-surface-float);
       border: 0;
       border-radius: var(--ht-radius-lg);
-      box-shadow: var(--ht-shadow-md);
+      box-shadow: var(--ht-shadow-modal);
     }
-    dialog::backdrop { background: oklch(0.12 0.02 295 / 0.55); }
+    dialog::backdrop { background: oklch(0.12 0.02 270 / 0.55); }
     dialog[open] { display: flex; flex-direction: column; }
     /*
      * Motion. The panel pops up with a small overshoot and the scrim fades in while it blurs the page.
@@ -179,7 +179,7 @@ export class HtDialog extends LitElement {
       border-bottom-color: color-mix(in oklab, var(--ht-text) 10%, transparent);
     }
     /* A lighter scrim, so the glass has colour to blur. */
-    :host([glass]) dialog::backdrop { background: oklch(0.12 0.02 295 / 0.2); }
+    :host([glass]) dialog::backdrop { background: oklch(0.12 0.02 270 / 0.2); }
   `;
 
   /** Opens the dialog. */

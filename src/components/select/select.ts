@@ -242,10 +242,10 @@ export class HtSelect extends LitElement {
       flex-direction: column;
       font: 400 0.875rem/1.25rem var(--ht-font-ui);
       color: var(--ht-text);
-      background: var(--ht-surface);
+      background: var(--ht-surface-float);
       border: 1px solid var(--ht-border-strong);
       border-radius: var(--ht-radius-lg);
-      box-shadow: var(--ht-shadow-md);
+      box-shadow: var(--ht-shadow-float);
       opacity: 0;
       transform: translateY(var(--_dy, 0)) scale(0.96);
       transform-origin: var(--_origin, top);

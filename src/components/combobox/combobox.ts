@@ -242,10 +242,10 @@ export class HtCombobox extends LitElement {
       overscroll-behavior: contain;
       font: 400 0.8125rem/1.25rem var(--ht-font-ui);
       color: var(--ht-text);
-      background: var(--ht-surface-raised);
+      background: var(--ht-surface-float);
       border: 1px solid var(--ht-border);
       border-radius: var(--ht-radius-md);
-      box-shadow: var(--ht-shadow-md);
+      box-shadow: var(--ht-shadow-float);
       /* Closed state. It drops out of the field (or rises, when flipped), springs in and leaves faster. */
       opacity: 0;
       transform: translateY(var(--_dy, -4px));

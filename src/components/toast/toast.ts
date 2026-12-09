@@ -228,7 +228,7 @@ export class HtToast extends LitElement {
     }
 
     :host {
-      --_bg: var(--ht-surface);
+      --_bg: var(--ht-surface-float);
       --_bd: var(--ht-border);
       --_fg: var(--ht-text);
       --_muted: var(--ht-text-muted);
@@ -273,7 +273,7 @@ export class HtToast extends LitElement {
       background: var(--_bg);
       border: 1px solid var(--_bd);
       border-radius: var(--ht-radius-md);
-      box-shadow: var(--ht-shadow-sm);
+      box-shadow: var(--ht-shadow-float);
       overflow-wrap: anywhere;
     }
     .toast > * { transition: opacity 400ms; }

@@ -102,10 +102,10 @@ export class HtMenu extends LitElement {
       overflow: auto;
       font: 400 0.875rem/1.25rem var(--ht-font-ui);
       color: var(--ht-text);
-      background: var(--ht-surface);
+      background: var(--ht-surface-float);
       border: 1px solid var(--ht-border-strong);
       border-radius: var(--ht-radius-lg);
-      box-shadow: var(--ht-shadow-md);
+      box-shadow: var(--ht-shadow-float);
       /* Closed state. The panel grows out of the side that faces its trigger, springs in and leaves faster. */
       opacity: 0;
       transform: translate(var(--_dx, 0), var(--_dy, 0)) scale(0.96);

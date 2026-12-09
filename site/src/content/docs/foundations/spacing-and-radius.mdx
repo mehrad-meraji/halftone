@@ -25,13 +25,22 @@ Corners are sharp but not square: 2, 6 and 10 pixels. Borders are always one pix
 | --- | --- |
 | `--ht-shadow-xs` | Resting controls |
 | `--ht-shadow-sm` | Raised cards and toasts |
-| `--ht-shadow-md` | Floating panels: menus, popovers, dialogs |
+| `--ht-shadow-md` | Panels fixed to a screen edge (sheet, drawer) |
+| `--ht-shadow-float` | Floating panels: menus, popovers, select lists, command palette, toasts. A top highlight, a tight contact shadow and a long soft drop |
+| `--ht-shadow-modal` | Dialogs and alert dialogs: the same shape, a longer drop |
 | `--ht-shadow-well` | Text fields: a soft shadow inside the top edge and a light line under the bottom edge, so the field looks pressed in |
 
 <div class="example" style="display:flex;flex-wrap:wrap;gap:24px">
   <div style="width:96px;height:64px;background:var(--ht-surface);border-radius:var(--ht-radius-md);box-shadow:var(--ht-shadow-xs)"></div>
   <div style="width:96px;height:64px;background:var(--ht-surface);border-radius:var(--ht-radius-md);box-shadow:var(--ht-shadow-sm)"></div>
   <div style="width:96px;height:64px;background:var(--ht-surface);border-radius:var(--ht-radius-md);box-shadow:var(--ht-shadow-md)"></div>
+</div>
+
+Floating panels also share a face, `--ht-surface-float`: `--ht-surface-raised` fading 4% toward black. Use it as `background` together with `--ht-shadow-float` or `--ht-shadow-modal`.
+
+<div class="example" style="display:flex;flex-wrap:wrap;gap:24px;padding:16px">
+  <div style="width:140px;height:72px;background:var(--ht-surface-float);border:1px solid var(--ht-border-strong);border-radius:var(--ht-radius-lg);box-shadow:var(--ht-shadow-float)"></div>
+  <div style="width:140px;height:72px;background:var(--ht-surface-float);border:1px solid var(--ht-border-strong);border-radius:var(--ht-radius-lg);box-shadow:var(--ht-shadow-modal)"></div>
 </div>
 
 `--ht-shadow-well` goes on top of `--ht-surface-sunken` and a solid `--ht-border-input` outline. The outline stays, so the field keeps 3 to 1 contrast.

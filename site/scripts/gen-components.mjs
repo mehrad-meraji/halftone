@@ -13,8 +13,16 @@ const statsFile = join(site, 'src/generated/stats.json');
 
 /** Shown as a sidebar badge. Edit when a component is new or has changed. */
 const STATUS = {
-  'toggle-group': { text: 'Updated', variant: 'note' },
-  tabs: { text: 'Updated', variant: 'note' },
+  menu: { text: 'Updated', variant: 'note' },
+  popover: { text: 'Updated', variant: 'note' },
+  select: { text: 'Updated', variant: 'note' },
+  combobox: { text: 'Updated', variant: 'note' },
+  command: { text: 'Updated', variant: 'note' },
+  dialog: { text: 'Updated', variant: 'note' },
+  sheet: { text: 'Updated', variant: 'note' },
+  toast: { text: 'Updated', variant: 'note' },
+  tooltip: { text: 'Updated', variant: 'note' },
+  'alert-dialog': { text: 'Updated', variant: 'note' },
 };
 
 const manifest = JSON.parse(readFileSync(join(repo, 'custom-elements.json'), 'utf8'));

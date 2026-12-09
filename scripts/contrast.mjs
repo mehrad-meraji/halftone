@@ -79,6 +79,15 @@ for(const th of ['light','dark']){const t=T[th];
  add('tooltip text',t.inverseInk,t.inverse);
  add('toast and alert text on surface',t.text,t.surface);
  add('toast and alert description on surface',t.tmuted,t.surface);
+// Floating panels sit on a gradient face: raised, sinking 4% toward black. Check the darker bottom stop.
+ const panelBottom=mix([0,0,0],.04,t.raised);
+ add('panel text (text) on face bottom',t.text,panelBottom);
+ add('panel muted text (text-muted) on face bottom',t.tmuted,panelBottom);
+ add('panel subtle text (text-subtle) on face bottom',t.tsub,panelBottom);
+ add('panel hover text (text) on hover fill over face bottom',t.text,mix(t.text,.075,panelBottom));
+ add('panel accent text on face bottom',t.accentText,panelBottom);
+ add('plain toast description on face bottom',t.tmuted,panelBottom);
+ add('tooltip text on top stop (inverse lifted 8% toward white)',t.inverseInk,mix(W,.08,t.inverse));
  add('toast action text',t.inverseInk,t.inverse);
  add('toast cancel text',t.text,t.sunken);
  add('rich toast info',mix(t.info,.55,t.text),mix(t.info,.10,t.surface));

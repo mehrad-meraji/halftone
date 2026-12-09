@@ -625,3 +625,13 @@ Light and dark neutrals were retuned from violet (hue 273 to 283) to cool near-g
 - **Fix to the button face:** the default button's bottom stop was mixed toward `--ht-text`, which made the gradient run backwards in dark mode (lighter at the bottom). It now mixes toward black, so the bottom is darker in both themes. The same rule is used here.
 - `ht-toggle` (one pressed button) is unchanged; its pressed state is an accent tint.
 
+## 2026-12-09: Floating panels take the kit's raised face and long shadow (Mullion kit)
+Menu, popover, select, combobox, command, dialog, alert dialog, sheet, toast and tooltip take the kit's overlay recipe. Radii (2/6/10px), menu row sizes, motion, placement, parts and API are unchanged. The `glass` variants and rich (tinted) toasts are unchanged. Spec: `docs/specs/2026-12-09-overlay-shape.md`.
+
+- **New tokens** (light, dark media query and `[data-theme='dark']`): `--ht-shadow-float` (tight 1px contact shadow plus `0 16px 32px -14px`), `--ht-shadow-modal` (`0 32px 64px -24px`), both with a top highlight, and `--ht-surface-float` (`--ht-surface-raised` fading 4% toward black). The face token is repeated in each theme block on purpose: a `var()` inside a custom property is resolved where it is declared, so a `[data-theme='dark']` wrapper would keep the light values otherwise.
+- **Panels** use `--ht-surface-float` and `--ht-shadow-float`; dialog and alert dialog use `--ht-shadow-modal`. Dark panels are now lighter (raised, not surface), as in the kit.
+- **Sheet** takes the face only. It is fixed to a screen edge, so a drop shadow pulled in at the sides would hardly show. Sidebar drawer, lightbox and dropzone keep `--ht-shadow-md`, which stays as a token.
+- **Tooltip:** a gradient from the inverse colour lifted 8% toward white (so it is lighter at the top in both themes) to the inverse colour, and a `0 8px 16px -6px` shadow.
+- **Toast:** plain tones take the panel face and `--ht-shadow-float`. Rich tones keep their flat tint.
+- **Scrim fix:** the backdrops in dialog, alert dialog, command, sheet, sidebar and lightbox still used the old violet hue 295. They now use 270, like the neutrals.
+
