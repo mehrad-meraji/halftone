@@ -38,3 +38,6 @@ export const SetupSteps01 = block('setup-steps-01');
 export const Status01 = block('status-01');
 export const LogViewer01 = block('log-viewer-01');
 export const Invoice01 = block('invoice-01');
+export const ResetPassword01 = block('reset-password-01');
+export const NewPassword01 = block('new-password-01');
+export const NotFound01 = block('not-found-01');
