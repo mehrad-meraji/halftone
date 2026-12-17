@@ -4,10 +4,38 @@ All notable changes to `@_mehrad/halftone`. Versions follow semver; while the ma
 
 ## Unreleased
 
+## 0.4.0 (2026-12-17)
+
+A new look for the controls, new fonts and 5 new blocks. Same elements, same attributes, no API changes. While the major is 0, a minor bump may break: read Breaking changes first.
+
+### Breaking changes
+
+- **New UI font.** `--ht-font-ui` is now Synonym (was Geist). It has almost the same width, so layouts do not move. The package does not ship any font. Load Synonym from Fontshare (`api.fontshare.com`) or the UI falls back to the system sans. The install guide and the Typography page show the link.
+- **New title font.** `--ht-font-title` is new: Ostrich Sans, with Chakra Petch as the fallback. Heavy (700) is for block page titles in capitals. Bold (600) is for big numbers. Load the two files yourself. The docs site hosts them in `site/public/fonts/` with the licence (SIL OFL 1.1). Without them, blocks fall back to Chakra Petch.
+- **Colours.** The neutrals move from violet (hue 283) to cool near-grey (hue 270). The page background is darker in light mode and surfaces are lighter in dark mode. Borders are now translucent (8% and 16% of the text colour). Token names are unchanged. Products that map their own colours over `--ht-*` are not affected.
+- **Shapes.** These components take a new look from the Mullion kit: button, input, textarea, select, combobox, toggle group, tabs, checkbox, radio, switch, toggle, prompt, emoji search, and every floating panel (menu, popover, select, combobox, command, dialog, alert dialog, sheet, toast, tooltip). Fields are a sunken well. Buttons have a gradient face. Panels have a raised face and a long soft shadow. Disabled controls are at 0.4 opacity. Focus is a 2px gap and a 2px ring on every control. If you wrote CSS against the old shadows, borders or opacities, check it.
+
+### New
+
+- 5 new blocks: `reset-password-01`, `new-password-01`, `not-found-01`, `notifications-01` and `billing-01`. There are now 25.
+- New tokens: `--ht-font-title`, `--ht-shadow-well`, `--ht-shadow-float`, `--ht-shadow-modal` and `--ht-surface-float`.
+
+### Changed
+
+- The `ht-toggle` shadow DOM has a `.label` wrapper around its two slots. `part="base"`, the slots and the API are unchanged.
+- `ht-switch`: the knob uses `--ht-bg`, so it keeps 3:1 against the accent track on the lighter dark surfaces.
+- `ht-combobox`: chips are raised faces, so they stay visible in the sunken field.
+- Dialog, alert dialog, command, sheet, sidebar and lightbox backdrops use hue 270 (some still used the old violet 295).
+
 ### Fixed
 
 - `ht-select`: an option with `value=""` submits `""`, as a native `<option>` does, instead of its label. The trigger shows its label once chosen. Only an option with no `value` falls back to its text.
 - Form controls no longer stay disabled after `disabled` goes back to false. The host looked enabled while its inner control kept `disabled`. Affected `ht-input`, `ht-textarea`, `ht-checkbox`, `ht-switch`, `ht-toggle`, `ht-prompt`, `ht-calendar`, `ht-combobox` and `ht-dropzone`.
+
+### Docs and tooling
+
+- All 22 blocks with a page title use Ostrich Sans. Big numbers use Ostrich Sans Bold.
+- The docs site uses Synonym for body text and Ostrich Sans for page titles.
 
 ## 0.3.1 (2026-11-16)
 
